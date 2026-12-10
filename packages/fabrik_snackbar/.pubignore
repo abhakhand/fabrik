@@ -1,0 +1,39 @@
+# Files left out of the pub.dev upload.
+# A .pubignore replaces this folder's .gitignore for publishing, so the
+# entries from .gitignore are repeated here.
+
+# From .gitignore
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+/pubspec.lock
+**/doc/api/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+/coverage/
+
+# Example app: only lib/, pubspec.yaml and README.md are useful on pub.dev.
+/example/android/
+/example/ios/
+/example/linux/
+/example/macos/
+/example/web/
+/example/windows/
+/example/pubspec.lock
+
+# The README loads the demo GIF from GitHub.
+/assets/
