@@ -43,18 +43,10 @@ dependencies:
   fabrik_layout: ^1.2.1
 ```
 
-## Tooling
-
-| | Description |
-| --- | --- |
-| [`fabrik`](fabrik) | A CLI for scaffolding feature folders using a layered architecture |
-
 ## Repository layout
 
 ```text
 packages/      Published Flutter and Dart packages
-fabrik/        The Fabrik CLI, published to pub.dev as `fabrik`
-bricks/        Mason bricks used by the CLI
 apps/website/  Documentation site (Astro + Starlight)
 ```
 

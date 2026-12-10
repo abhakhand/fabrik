@@ -11,9 +11,8 @@ If you are using Fabrik in an app rather than working on this repository, read
 ## Layout
 
 ```text
-packages/         Published packages, one folder each
-apps/website/     Documentation site (Astro + Starlight), deployed to fabriktool.com
-fabrik/, bricks/  Old CLI and mason bricks. Not maintained; do not change them.
+packages/      Published packages, one folder each
+apps/website/  Documentation site (Astro + Starlight), deployed to fabriktool.com
 ```
 
 | Package | What it is | Depends on |
