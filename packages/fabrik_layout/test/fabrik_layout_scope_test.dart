@@ -1,5 +1,7 @@
 import 'package:fabrik_layout/fabrik_layout.dart';
 import 'package:fabrik_layout/src/fabrik_layout_scope.dart';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 

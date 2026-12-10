@@ -34,7 +34,7 @@ final columns = context.layout.value<int>(mobile: 1, tablet: 2, desktop: 3);
 
 ```yaml
 dependencies:
-  fabrik_layout: ^1.2.0
+  fabrik_layout: ^1.2.1
 ```
 
 ```sh

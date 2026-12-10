@@ -1,4 +1,6 @@
 import 'package:fabrik_theme/src/tokens/typography_tokens.dart';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// A semantic typography contract for the application.
@@ -154,7 +156,8 @@ class AppTypography extends ThemeExtension<AppTypography> {
     TextStyle withPrimary(TextStyle base) => base.copyWith(color: textPrimary);
     TextStyle withSecondary(TextStyle base) =>
         base.copyWith(color: textSecondary);
-    TextStyle withTertiary(TextStyle base) => base.copyWith(color: textTertiary);
+    TextStyle withTertiary(TextStyle base) =>
+        base.copyWith(color: textTertiary);
     TextStyle withAccent(TextStyle base) => base.copyWith(color: primary);
     TextStyle withEmphasis(TextStyle base) =>
         base.copyWith(color: textPrimary, fontWeight: FontWeight.w500);

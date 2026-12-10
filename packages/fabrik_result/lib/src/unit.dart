@@ -14,6 +14,14 @@
 final class Unit {
   const Unit();
 
+  /// Every [Unit] is equal to every other, so `Unit() == unit` holds even
+  /// when one of them was not created as a constant.
+  @override
+  bool operator ==(Object other) => other is Unit;
+
+  @override
+  int get hashCode => 0;
+
   @override
   String toString() => 'unit';
 }

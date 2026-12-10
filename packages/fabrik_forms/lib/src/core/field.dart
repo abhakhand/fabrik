@@ -17,6 +17,9 @@ class FabrikField<T> {
   // ===========================================================================
 
   /// The current value of the field.
+  ///
+  /// Assigning to it directly skips validation and touch tracking. Use
+  /// [update] instead, so [error] and [isTouched] stay correct.
   T value;
 
   /// The original value at the time of initialization.

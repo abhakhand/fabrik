@@ -8,8 +8,18 @@ import 'fabrik_layout_type.dart';
 /// via [BuildContext] extensions.
 @immutable
 class FabrikLayoutData {
+  /// The device category, resolved from the width available to
+  /// `FabrikLayout` and its breakpoints.
   final FabrikLayoutType type;
+
+  /// The size of the whole window, from [MediaQuery].
+  ///
+  /// This can be wider than the width used to resolve [type] when
+  /// `FabrikLayout` sits inside a narrower parent.
   final Size screenSize;
+
+  /// The text scaler in effect below `FabrikLayout`, including any device
+  /// floor applied when text scaling is enabled.
   final TextScaler textScaler;
 
   /// The device orientation at the time this snapshot was computed.
@@ -40,8 +50,7 @@ class FabrikLayoutData {
   /// Returns `true` for both [FabrikLayoutType.desktop] and
   /// [FabrikLayoutType.largeDesktop].
   bool get isDesktopOrWider =>
-      type == FabrikLayoutType.desktop ||
-      type == FabrikLayoutType.largeDesktop;
+      type == FabrikLayoutType.desktop || type == FabrikLayoutType.largeDesktop;
 
   /// Returns `true` when the device is in portrait orientation.
   bool get isPortrait => orientation == Orientation.portrait;

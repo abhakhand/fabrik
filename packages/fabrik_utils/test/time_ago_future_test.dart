@@ -58,7 +58,9 @@ void main() {
       ];
 
       for (final offset in cases) {
-        final result = DateTime.now().add(offset + const Duration(seconds: 1)).timeAgo;
+        final result = DateTime.now()
+            .add(offset + const Duration(seconds: 1))
+            .timeAgo;
         expect(
           result,
           isNot('just now'),

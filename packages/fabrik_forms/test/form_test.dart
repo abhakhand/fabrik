@@ -7,10 +7,7 @@ void main() {
   // ===========================================================================
 
   group('FabrikForm', () {
-    FabrikForm makeForm({
-      String email = '',
-      String name = 'Alice',
-    }) {
+    FabrikForm makeForm({String email = '', String name = 'Alice'}) {
       return FabrikForm({
         'email': FabrikField<String>(
           value: email,

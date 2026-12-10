@@ -5,7 +5,10 @@ void main() {
   // A form holds fields of different types — the thing the previous
   // `FabrikForm<T>` signature made impossible.
   FabrikForm signupForm() => FabrikForm({
-    'email': FabrikField<String>(value: '', validators: [const EmailValidator()]),
+    'email': FabrikField<String>(
+      value: '',
+      validators: [const EmailValidator()],
+    ),
     'age': FabrikField<int>(
       value: 0,
       validators: [const RangeValidator(min: 18, max: 120)],

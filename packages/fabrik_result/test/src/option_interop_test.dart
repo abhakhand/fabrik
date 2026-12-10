@@ -36,10 +36,7 @@ void main() {
       final json = <String, dynamic>{'name': 'Ada', 'nickname': null};
 
       expect(Option.fromNullable(json['name'] as String?), some('Ada'));
-      expect(
-        Option.fromNullable(json['nickname'] as String?),
-        none<String>(),
-      );
+      expect(Option.fromNullable(json['nickname'] as String?), none<String>());
       expect(Option.fromNullable(json['missing'] as String?), none<String>());
     });
   });

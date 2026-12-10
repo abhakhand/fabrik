@@ -1,5 +1,7 @@
 import 'package:fabrik_theme/src/extensions/extensions.dart';
 import 'package:fabrik_theme/src/tokens/tokens.dart';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// Builds a fully resolved [AppTypography] instance from semantic color inputs.

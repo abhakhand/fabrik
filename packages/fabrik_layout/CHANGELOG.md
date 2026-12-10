@@ -6,6 +6,15 @@ The format is based on Keep a Changelog, and this project adheres to semantic ve
 
 ---
 
+## 1.2.1
+
+A maintenance release with no API or behaviour changes.
+
+- **Docs:** The `FabrikLayout.breakpoints` comment still described the pre-1.2 categories (desktop from 1024 up). It now lists all four, including large desktop from 1440.
+- **Docs:** `FabrikLayoutData.type`, `screenSize` and `textScaler`, `FabrikLayout.child` and `FabrikLayoutScope` are now documented. `screenSize` notes that it can be wider than the width used to pick `type`.
+- **Tests:** Tests that build a `MaterialApp` acknowledge the Flutter 3.47 deprecation of `package:flutter/material.dart`. The library itself only imports `package:flutter/widgets.dart`.
+- **Tooling:** Added pub.dev topics so the package is easier to find. Code formatted with the current `dart format`. Analyzed and tested on Flutter 3.50 and Dart 3.14.
+
 ## 1.2.0
 
 ### Fixes

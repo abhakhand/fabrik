@@ -28,10 +28,13 @@ void main() {
       expect('HTTPSConnection'.snakeCase, 'https_connection');
     });
 
-    test('acronym terminated by a delimiter rather than a lowercase letter', () {
-      expect('iOS device'.snakeCase, 'i_os_device');
-      expect('tvOS app'.snakeCase, 'tv_os_app');
-    });
+    test(
+      'acronym terminated by a delimiter rather than a lowercase letter',
+      () {
+        expect('iOS device'.snakeCase, 'i_os_device');
+        expect('tvOS app'.snakeCase, 'tv_os_app');
+      },
+    );
 
     test('trailing acronym at end of input', () {
       expect('macOS'.snakeCase, 'mac_os');

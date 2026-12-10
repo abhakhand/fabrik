@@ -56,10 +56,7 @@ void main() {
         async.elapse(const Duration(milliseconds: 200));
         throttle.close();
 
-        expect(statuses, [
-          ThrottleStatus.busy,
-          ThrottleStatus.idle,
-        ]);
+        expect(statuses, [ThrottleStatus.busy, ThrottleStatus.idle]);
       });
     });
 
@@ -160,10 +157,7 @@ void main() {
         async.elapse(const Duration(milliseconds: 200));
         debounce.close();
 
-        expect(statuses, [
-          DebounceStatus.waiting,
-          DebounceStatus.idle,
-        ]);
+        expect(statuses, [DebounceStatus.waiting, DebounceStatus.idle]);
       });
     });
 

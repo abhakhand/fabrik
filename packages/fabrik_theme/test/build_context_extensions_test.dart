@@ -1,4 +1,6 @@
 import 'package:fabrik_theme/fabrik_theme.dart';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -64,10 +66,7 @@ void main() {
       );
 
       expect(captured, isA<StateError>());
-      expect(
-        (captured! as StateError).message,
-        contains('FabrikTheme.create'),
-      );
+      expect((captured! as StateError).message, contains('FabrikTheme.create'));
     });
 
     testWidgets('reflects a theme swap', (tester) async {
@@ -85,10 +84,7 @@ void main() {
 
       late AppColors seen;
       Widget app(AppColors colors) => MaterialApp(
-        theme: FabrikTheme.create(
-          brightness: Brightness.light,
-          colors: colors,
-        ),
+        theme: FabrikTheme.create(brightness: Brightness.light, colors: colors),
         home: Builder(
           builder: (context) {
             seen = context.colors;
@@ -153,10 +149,7 @@ void main() {
       );
 
       expect(captured, isA<StateError>());
-      expect(
-        (captured! as StateError).message,
-        contains('FabrikTheme.create'),
-      );
+      expect((captured! as StateError).message, contains('FabrikTheme.create'));
     });
 
     testWidgets('is usable directly as a Text style', (tester) async {
@@ -167,10 +160,8 @@ void main() {
             colors: _colors,
           ),
           home: Builder(
-            builder: (context) => Text(
-              'hello',
-              style: context.typography.headlineLargePrimary,
-            ),
+            builder: (context) =>
+                Text('hello', style: context.typography.headlineLargePrimary),
           ),
         ),
       );

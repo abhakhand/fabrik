@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:fabrik_snackbar/src/snackbar/fabrik_snackbar_defaults.dart';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'fabrik_snackbar_config.dart';
 
@@ -43,7 +45,7 @@ class _FabrikSnackbarWidgetState extends State<FabrikSnackbarWidget>
   /// Determines the maxWidth based on config or screen width.
   double _resolveMaxWidth(BuildContext context) {
     return widget.config.maxWidth ??
-        (MediaQuery.of(context).size.width > 600
+        (MediaQuery.sizeOf(context).width > 600
             ? FabrikSnackbarDefaults.defaultMaxWidth
             : double.infinity);
   }
@@ -161,9 +163,22 @@ class _FabrikSnackbarWidgetState extends State<FabrikSnackbarWidget>
                       ? widget.config.borderRadius
                       : BorderRadius.zero,
                 ),
-                child: GestureDetector(
-                  onTap: widget.config.onTap,
-                  child: FabrikSnackbarRow(config: widget.config),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    GestureDetector(
+                      onTap: widget.config.onTap,
+                      child: FabrikSnackbarRow(config: widget.config),
+                    ),
+                    if (widget.config.showProgressIndicator)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: FabrikSnackbarProgress(
+                          duration: widget.config.duration,
+                          color: widget.config.progressIndicatorColor,
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ),
@@ -171,6 +186,18 @@ class _FabrikSnackbarWidgetState extends State<FabrikSnackbarWidget>
         ),
       ),
     );
+
+    // Lift a bottom snackbar above the on-screen keyboard. SafeArea does not
+    // cover this: MediaQuery.padding shrinks as the keyboard opens.
+    final keyboardInset = widget.config.position.isBottom
+        ? MediaQuery.viewInsetsOf(context).bottom
+        : 0.0;
+    final Widget snackbar = keyboardInset > 0
+        ? Padding(
+            padding: EdgeInsets.only(bottom: keyboardInset),
+            child: positionedSnackbar,
+          )
+        : positionedSnackbar;
 
     // Wrap with a full-screen barrier when blocking background interaction.
     if (widget.config.blockBackgroundInteraction) {
@@ -180,7 +207,8 @@ class _FabrikSnackbarWidgetState extends State<FabrikSnackbarWidget>
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () {},
-              child: widget.config.barrierBlur > 0 ||
+              child:
+                  widget.config.barrierBlur > 0 ||
                       widget.config.barrierColor != null
                   ? FabrikSnackbarBackgroundBlur(
                       blur: widget.config.barrierBlur,
@@ -189,12 +217,12 @@ class _FabrikSnackbarWidgetState extends State<FabrikSnackbarWidget>
                   : const SizedBox.expand(),
             ),
           ),
-          positionedSnackbar,
+          snackbar,
         ],
       );
     }
 
-    return positionedSnackbar;
+    return snackbar;
   }
 }
 
@@ -215,7 +243,41 @@ class FabrikSnackbarBackgroundBlur extends StatelessWidget {
   Widget build(BuildContext context) {
     return BackdropFilter(
       filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-      child: Container(color: color ?? Colors.black.withAlpha(80)),
+      child: Container(
+        color: color ?? FabrikSnackbarDefaults.defaultBarrierColor,
+      ),
+    );
+  }
+}
+
+/// A thin bar that empties over [duration], shown when
+/// [FabrikSnackbarConfig.showProgressIndicator] is true.
+class FabrikSnackbarProgress extends StatelessWidget {
+  const FabrikSnackbarProgress({
+    super.key,
+    required this.duration,
+    required this.color,
+  });
+
+  /// How long the bar takes to empty: the snackbar's display duration.
+  final Duration duration;
+
+  /// Bar color. Defaults to white.
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final barColor = color ?? Colors.white;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 1, end: 0),
+      duration: duration,
+      builder: (context, value, _) => LinearProgressIndicator(
+        value: value,
+        minHeight: 2,
+        color: barColor,
+        backgroundColor: barColor.withAlpha(60),
+        borderRadius: BorderRadius.circular(1),
+      ),
     );
   }
 }

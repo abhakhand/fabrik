@@ -26,7 +26,7 @@ class RangeValidator<T extends num> extends FabrikValidator<T> {
     required this.max,
     this.minMessage,
     this.maxMessage,
-  });
+  }) : assert(min <= max, 'min must not be greater than max');
 
   /// The minimum allowed value (inclusive).
   final num min;

@@ -2,6 +2,7 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import sitemap from "@astrojs/sitemap";
+import starlightLlmsTxt from "starlight-llms-txt";
 
 import tailwindcss from "@tailwindcss/vite";
 
@@ -24,6 +25,36 @@ export default defineConfig({
 
   integrations: [
     starlight({
+      // Serves /llms.txt, /llms-full.txt and /llms-small.txt, generated from
+      // the docs, so AI assistants can read Fabrik's API instead of guessing it
+      // or writing the code from scratch.
+      plugins: [
+        starlightLlmsTxt({
+          description:
+            "Fabrik is a set of independent Flutter and Dart packages for the parts every app needs: a token-based theme, responsive layout, form state and validation, snackbars and toasts, everyday utilities, and typed error handling with Either.",
+          details: [
+            "- Each package is published to pub.dev on its own. None depends on another; add only the ones a task needs.",
+            "- `fabrik_theme`: semantic color and typography tokens. Use it instead of hard-coded `Color(0xFF...)` values.",
+            "- `fabrik_layout`: breakpoints and layout types (mobile, tablet, desktop). Use it instead of ad-hoc `MediaQuery` width checks.",
+            "- `fabrik_forms`: form state and validators that live outside widgets and can be unit tested.",
+            "- `fabrik_snackbar`: snackbars and toasts that do not need a `Scaffold`.",
+            "- `fabrik_utils`: DateTime and String extensions, `timeAgo`, debounce and throttle.",
+            "- `fabrik_result`: `Either`, `Option` and `Unit` in pure Dart, for failures that show up in the type signature.",
+          ].join("\n"),
+          optionalLinks: [
+            {
+              label: "GitHub repository",
+              url: "https://github.com/abhakhand/fabrik",
+              description: "Source code, examples and changelogs",
+            },
+            {
+              label: "pub.dev publisher",
+              url: "https://pub.dev/publishers/fabriktool.com/packages",
+              description: "Latest published versions of every package",
+            },
+          ],
+        }),
+      ],
       title: "Fabrik",
       tagline: "The clean Flutter toolkit.",
       description:
@@ -100,6 +131,7 @@ export default defineConfig({
             { label: "Introduction", slug: "introduction" },
             { label: "Choosing a package", slug: "choosing-a-package" },
             { label: "Core concepts", slug: "core-concepts" },
+            { label: "AI assistants", slug: "ai-assistants" },
           ],
         },
         {

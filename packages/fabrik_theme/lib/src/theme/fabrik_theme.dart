@@ -1,5 +1,7 @@
 import 'package:fabrik_theme/src/builders/builders.dart';
 import 'package:fabrik_theme/src/extensions/extensions.dart';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// Factory for constructing a fully configured [ThemeData] instance

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Determines whether the user has scrolled close to the bottom of a scrollable list.
 ///

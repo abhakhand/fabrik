@@ -1,7 +1,5 @@
-library fabrik_calendar;
-
-/// A Calculator.
-class Calculator {
-  /// Returns [value] plus 1.
-  int addOne(int value) => value + 1;
-}
+/// A headless calendar for Flutter.
+///
+/// In development: nothing is exported yet. See the package README for the
+/// planned scope.
+library;

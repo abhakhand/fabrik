@@ -1,4 +1,6 @@
 import 'package:fabrik_layout/fabrik_layout.dart';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -178,9 +180,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context).copyWith(
-              size: const Size(400, 800),
-            ),
+            data: MediaQuery.of(context).copyWith(size: const Size(400, 800)),
             child: FabrikLayout(
               child: Builder(
                 builder: (context) {
@@ -203,9 +203,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context).copyWith(
-              size: const Size(800, 400),
-            ),
+            data: MediaQuery.of(context).copyWith(size: const Size(800, 400)),
             child: FabrikLayout(
               child: Builder(
                 builder: (context) {

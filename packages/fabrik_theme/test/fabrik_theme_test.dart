@@ -1,4 +1,6 @@
 import 'package:fabrik_theme/fabrik_theme.dart';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -28,13 +30,17 @@ void main() {
 
     test('honours the requested brightness', () {
       expect(
-        FabrikTheme.create(brightness: Brightness.light, colors: _colors)
-            .brightness,
+        FabrikTheme.create(
+          brightness: Brightness.light,
+          colors: _colors,
+        ).brightness,
         Brightness.light,
       );
       expect(
-        FabrikTheme.create(brightness: Brightness.dark, colors: _colors)
-            .brightness,
+        FabrikTheme.create(
+          brightness: Brightness.dark,
+          colors: _colors,
+        ).brightness,
         Brightness.dark,
       );
     });

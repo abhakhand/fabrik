@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter --version)",
+      "Bash(dart --version)",
+      "Bash(flutter test *)",
+      "Bash(flutter analyze *)",
+      "Bash(dart analyze *)",
+      "Bash(grep -B 8 \"richTitle wins over titleText$\")",
+      "Bash(python3 -)",
+      "Bash(flutter pub *)",
+      "Bash(dart pub *)",
+      "Bash(dart test *)",
+      "Bash(git reset *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(npm run *)",
+      "Bash(python3 -c 'print\\(round\\(350/415, 2\\)\\)')",
+      "Bash(echo \"logo is 350x415 \\(ratio $\\(python3 -c 'print\\(round\\(350/415, 2\\)\\)'\\)\\) - not square\")",
+      "Bash(npm install *)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --screenshot=og.png --window-size=1200,630 --default-background-color=0d1117ff og.html)",
+      "Bash(cp /private/tmp/claude-501/-Users-ashish-workspace-fabrik/01ff51cc-18c7-459e-b0b4-2f8bca5107ad/scratchpad/og.png /Users/ashish/workspace/fabrik/apps/website/public/og.png)",
+      "Bash(rm -rf dist)",
+      "Bash(python3 -c ' *)"
+    ]
+  }
+}

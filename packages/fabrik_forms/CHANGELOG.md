@@ -1,3 +1,16 @@
+## 0.2.1
+
+### Fixes
+
+- **Fix:** `UrlValidator` rejected valid URLs with top-level domains longer than six characters, such as `https://studio.photography` or `https://example.international`. Domains up to 63 characters are now accepted.
+- **Fix:** `UrlValidator` rejected upper-case schemes and hosts, such as `HTTPS://Example.com`. Matching is now case-insensitive, including the `requireHttps` check.
+- **Fix:** `RangeValidator` now asserts that `min` is not greater than `max`. Before, a swapped range silently rejected every value.
+
+### Docs
+
+- `FabrikField.value` now says that assigning to it directly skips validation and touch tracking, and points to `update`.
+- **Tooling:** Added pub.dev topics so the package is easier to find. Code formatted with the current `dart format`. Analyzed and tested on Flutter 3.50 and Dart 3.14.
+
 ## 0.2.0
 
 This release makes `fabrik_forms` usable for real forms. The headline change is

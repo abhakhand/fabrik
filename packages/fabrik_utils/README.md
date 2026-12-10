@@ -36,7 +36,7 @@ formatDuration(elapsed)             // '01:23:45'
 
 ```yaml
 dependencies:
-  fabrik_utils: ^0.2.0
+  fabrik_utils: ^0.3.0
 ```
 
 ```sh
@@ -77,8 +77,8 @@ pastDate.timeAgo             // "3 hours ago" / "yesterday" / "1 month ago"
 futureDate.timeAgo           // "in 3 hours" / "tomorrow" / "in 2 days"
 
 // Formatters
-date.isoDate                 // "2024-06-15"
-date.dayMonthYear            // "15 Jun 2024"
+date.isoDate                 // "2024-06-15", ASCII digits in every locale
+date.dayMonthYear            // "Jun 15, 2024" in en_US, "15 Jun 2024" in en_GB
 date.fullWithWeekday         // "Saturday, June 15, 2024"
 date.time12Hour              // "2:30 PM"
 date.hourMinute24h           // "14:30"
@@ -91,6 +91,11 @@ date.startOfWeek             // Monday of that week
 // Range check
 date.isBetween(start, end)   // true if start <= date <= end
 ```
+
+`isToday`, `isTomorrow` and `isYesterday` compare against the device's local
+calendar, converting UTC timestamps first, and stay correct across
+daylight-saving changes. `startOfDay`, `endOfDay` and `startOfWeek` keep a UTC
+date in UTC.
 
 ### Duration
 

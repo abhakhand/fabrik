@@ -1,4 +1,6 @@
 import 'package:fabrik_theme/src/tokens/color_tokens.dart';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// A semantic color contract for the application.
@@ -159,8 +161,7 @@ class AppColors extends ThemeExtension<AppColors> {
       onAccent: Color.lerp(onAccent, other.onAccent, t) ?? onAccent,
       surface: Color.lerp(surface, other.surface, t) ?? surface,
       onSurface: Color.lerp(onSurface, other.onSurface, t) ?? onSurface,
-      textPrimary:
-          Color.lerp(textPrimary, other.textPrimary, t) ?? textPrimary,
+      textPrimary: Color.lerp(textPrimary, other.textPrimary, t) ?? textPrimary,
       textSecondary:
           Color.lerp(textSecondary, other.textSecondary, t) ?? textSecondary,
       textTertiary:

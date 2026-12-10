@@ -1,4 +1,6 @@
 import 'package:fabrik_utils/fabrik_utils.dart';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 void main() {

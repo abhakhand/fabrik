@@ -19,7 +19,10 @@ class Failure {
 void main() {
   group('Either.map', () {
     test('transforms a Right value', () {
-      expect(right<Failure, int>(21).map((v) => v * 2), right<Failure, int>(42));
+      expect(
+        right<Failure, int>(21).map((v) => v * 2),
+        right<Failure, int>(42),
+      );
     });
 
     test('leaves a Left untouched', () {
@@ -75,11 +78,16 @@ void main() {
   group('Either.flatMap', () {
     Either<Failure, int> parse(String raw) {
       final parsed = int.tryParse(raw);
-      return parsed == null ? left(const Failure('not a number')) : right(parsed);
+      return parsed == null
+          ? left(const Failure('not a number'))
+          : right(parsed);
     }
 
     test('chains a successful operation', () {
-      expect(right<Failure, String>('42').flatMap(parse), right<Failure, int>(42));
+      expect(
+        right<Failure, String>('42').flatMap(parse),
+        right<Failure, int>(42),
+      );
     });
 
     test('propagates a failure from the chained operation', () {
@@ -104,7 +112,11 @@ void main() {
       final result = right<Failure, String>('10')
           .flatMap(parse)
           .map((v) => v * 3)
-          .flatMap((v) => v > 20 ? right<Failure, int>(v) : left(const Failure('too small')));
+          .flatMap(
+            (v) => v > 20
+                ? right<Failure, int>(v)
+                : left(const Failure('too small')),
+          );
 
       expect(result, right<Failure, int>(30));
     });
@@ -130,12 +142,11 @@ void main() {
 
     test('short-circuits on an existing Left without awaiting', () async {
       var called = false;
-      final result = await left<Failure, int>(
-        const Failure('early'),
-      ).flatMapAsync((v) async {
-        called = true;
-        return load(v);
-      });
+      final result = await left<Failure, int>(const Failure('early'))
+          .flatMapAsync((v) async {
+            called = true;
+            return load(v);
+          });
 
       expect(called, isFalse);
       expect(result, left<Failure, int>(const Failure('early')));
@@ -200,14 +211,11 @@ void main() {
       Object? seenError;
       StackTrace? seenStack;
 
-      Either.tryCatch<Failure, int>(
-        () => throw StateError('nope'),
-        (e, st) {
-          seenError = e;
-          seenStack = st;
-          return const Failure('x');
-        },
-      );
+      Either.tryCatch<Failure, int>(() => throw StateError('nope'), (e, st) {
+        seenError = e;
+        seenStack = st;
+        return const Failure('x');
+      });
 
       expect(seenError, isA<StateError>());
       expect(seenStack, isNotNull);

@@ -1,0 +1,58 @@
+---
+title: Using Fabrik with AI assistants
+description: Point Claude, Cursor, Copilot and other coding assistants at Fabrik so they use its API instead of writing the same code from scratch.
+---
+
+AI coding assistants are good at writing a snackbar or a `timeAgo` helper, and
+just as good at getting the edge cases wrong: the keyboard covering a bottom
+snackbar, a "tomorrow" check that breaks on a daylight-saving change, a URL
+validator that rejects `.photography`. If your app uses Fabrik, tell your
+assistant so it uses the tested version.
+
+## Give it the docs
+
+This site publishes its documentation in the [`llms.txt`](https://llmstxt.org/)
+format, which assistants can read in one request:
+
+| File | Contents |
+| --- | --- |
+| [`/llms.txt`](/llms.txt) | A short index: what each package is for, with links |
+| [`/llms-small.txt`](/llms-small.txt) | All docs, with non-essential content removed |
+| [`/llms-full.txt`](/llms-full.txt) | All docs, in full |
+
+Most assistants can fetch a URL you paste into the chat. Give it
+`https://www.fabriktool.com/llms-full.txt` before asking it to work with a
+Fabrik package.
+
+## Add project rules
+
+Assistants read a rules file from your project on every request: `CLAUDE.md`
+for Claude Code, `AGENTS.md` for Codex and others, `.cursor/rules` for Cursor,
+`.github/copilot-instructions.md` for Copilot. Paste the lines below into the
+one your tool uses, and delete the packages you have not installed.
+
+```md
+## Fabrik
+
+This app uses Fabrik packages (docs: https://www.fabriktool.com/llms-full.txt).
+Use them instead of writing equivalents.
+
+- Colors and text styles: `fabrik_theme`. Read them with `context.colors` and
+  `context.typography`. Do not hard-code `Color(0xFF...)` or `TextStyle`s.
+- Responsive layout: `fabrik_layout`. Use `context.layout.isMobile` and
+  `context.layout.value(mobile: ..., tablet: ..., desktop: ...)` instead of
+  checking `MediaQuery` widths.
+- Forms: `fabrik_forms`. Keep form state in a `FabrikFormNotifier` with
+  `FabrikField`s and validators, and rebuild with `FabrikFormBuilder`.
+- Feedback messages: `fabrik_snackbar`. Use `FabrikSnackbar.success`,
+  `.error`, `.info`, `.warning` or `FabrikToast.show`, not `ScaffoldMessenger`.
+- Dates, strings, debounce, throttle: `fabrik_utils` (`timeAgo`, `isToday`,
+  `snakeCase`, `Debounce`, `Throttle`).
+- Fallible operations: return `Either<Failure, T>` from `fabrik_result`, and
+  wrap throwing code with `Either.tryCatch` or `Either.tryCatchAsync`.
+```
+
+## Which package for which problem
+
+If you are not sure what to install, [Choosing a package](/choosing-a-package/)
+maps common problems to packages.

@@ -3,6 +3,13 @@
 All notable changes to this package are documented in this file.
 The format is based on Keep a Changelog, and this project adheres to semantic versioning.
 
+## 1.1.1
+
+A maintenance release with no API or behaviour changes.
+
+- **Tooling:** The `package:flutter/material.dart` import is kept on purpose and its Flutter 3.47 deprecation is acknowledged. Moving to `material_ui` would require Flutter 3.47 or newer and change the `ThemeData` type apps receive, so it is planned for a future major version.
+- **Tooling:** Added pub.dev topics so the package is easier to find. Code formatted with the current `dart format`. Analyzed and tested on Flutter 3.50 and Dart 3.14.
+
 ## 1.1.0
 
 A purely additive release. Existing `AppColors` call sites keep compiling

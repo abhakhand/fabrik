@@ -1,4 +1,6 @@
 import 'package:fabrik_theme/fabrik_theme.dart';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -92,8 +94,10 @@ void main() {
 
       expect(t.displayLarge.fontSize, TypographyTokens.displayLarge.fontSize);
       expect(t.displayLarge.height, TypographyTokens.displayLarge.height);
-      expect(t.labelSmall.letterSpacing,
-          TypographyTokens.labelSmall.letterSpacing);
+      expect(
+        t.labelSmall.letterSpacing,
+        TypographyTokens.labelSmall.letterSpacing,
+      );
     });
 
     test('reflects changes in the supplied colors', () {

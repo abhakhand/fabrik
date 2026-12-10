@@ -46,7 +46,7 @@ form.isValid;  // false — no widgets involved
 
 ```yaml
 dependencies:
-  fabrik_forms: ^0.2.0
+  fabrik_forms: ^0.2.1
 ```
 
 ```sh
@@ -189,6 +189,9 @@ UrlValidator()                          // accepts http and https
 UrlValidator(requireHttps: true)        // https only
 UrlValidator(isRequired: false)         // optional — empty is valid
 ```
+
+Accepts any letter case and top-level domains up to 63 characters, such as
+`.photography`.
 
 ### PhoneValidator
 

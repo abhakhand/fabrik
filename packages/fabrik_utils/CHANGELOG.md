@@ -1,3 +1,23 @@
+## 0.3.0
+
+A correctness release for the date helpers. The changes below fix wrong
+results, but they can change output for UTC dates and around daylight-saving
+changes, so this is a minor version.
+
+### Fixes
+
+- **Fix:** `isTomorrow` and `isYesterday` added or subtracted 24 hours from now, which lands on the wrong day when a daylight-saving change makes a day 23 or 25 hours long. They now compare against the next or previous calendar day.
+- **Fix:** `isToday`, `isTomorrow` and `isYesterday` compared a UTC timestamp's UTC date with the device's local date. A UTC `DateTime` is now converted to local time first, so a timestamp from an API is judged against the user's calendar.
+- **Fix:** `startOfDay`, `endOfDay` and `startOfWeek` turned a UTC date into a local one with the same digits, which is a different moment in time. A UTC date now stays in UTC.
+- **Fix:** `isoDate` and `isoDateTime` went through `intl`, so with a locale such as `ar_EG` they produced non-ASCII digits. They now always produce ASCII digits, and years below 1000 are zero-padded.
+
+### Internal
+
+- `fabrik_utils` no longer imports `package:flutter/material.dart`; `isApproachingScrollEnd` only needs `package:flutter/widgets.dart`.
+- Removed a `try`/`rethrow` in `Throttle.throttle` that did nothing.
+- **Docs:** The `dayMonthYear` example showed the `en_GB` order (`14 Sep 1999`). It now shows the `en_US` default (`Sep 14, 1999`) and the `en_GB` form.
+- **Tooling:** Added pub.dev topics so the package is easier to find. Code formatted with the current `dart format`. Analyzed and tested on Flutter 3.50 and Dart 3.14.
+
 ## 0.2.0
 
 A correctness release. Three helpers produced wrong output for inputs they

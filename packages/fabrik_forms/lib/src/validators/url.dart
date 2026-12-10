@@ -2,8 +2,11 @@ import 'package:fabrik_forms/src/validators/base.dart';
 
 /// A validator that checks whether a string is a valid URL.
 ///
-/// Accepts `http://` and `https://` URLs by default. Use [requireHttps] to
-/// restrict to secure URLs only.
+/// Accepts `http://` and `https://` URLs by default, in any letter case. Use
+/// [requireHttps] to restrict to secure URLs only.
+///
+/// Top-level domains may be up to 63 characters long, so newer domains such as
+/// `.photography` or `.international` are accepted.
 class UrlValidator extends FabrikValidator<String> {
   /// Creates a [UrlValidator].
   ///
@@ -38,8 +41,9 @@ class UrlValidator extends FabrikValidator<String> {
   static final _regex = RegExp(
     r'^https?:\/\/(www\.)?'
     r'[-a-zA-Z0-9@:%._+~#=]{1,256}'
-    r'\.[a-zA-Z0-9()]{1,6}'
+    r'\.[a-zA-Z0-9()]{1,63}'
     r'\b([-a-zA-Z0-9()@:%_+.~#?&/=]*)$',
+    caseSensitive: false,
   );
 
   @override
@@ -47,7 +51,9 @@ class UrlValidator extends FabrikValidator<String> {
     final trimmed = value.trim();
     if (trimmed.isEmpty) return isRequired ? requiredMessage : null;
     if (!_regex.hasMatch(trimmed)) return invalidMessage;
-    if (requireHttps && !trimmed.startsWith('https://')) return httpsMessage;
+    if (requireHttps && !trimmed.toLowerCase().startsWith('https://')) {
+      return httpsMessage;
+    }
     return null;
   }
 }

@@ -24,7 +24,7 @@ FabrikToast.show(context, message: 'Copied to clipboard');
 
 ```yaml
 dependencies:
-  fabrik_snackbar: ^0.1.8
+  fabrik_snackbar: ^0.2.0
 ```
 
 ```dart
@@ -159,6 +159,17 @@ FabrikSnackbar.custom(
 `blockBackgroundInteraction` absorbs taps; `barrierBlur` and `barrierColor`
 are the visual treatment. Use it sparingly — it takes over the screen.
 
+The named variants have no `blockBackgroundInteraction` parameter: passing
+`barrierBlur` or `barrierColor` to `success`, `error`, `info` or `warning`
+turns the barrier on.
+
+### Keyboard and countdown
+
+Bottom snackbars and toasts move up when the on-screen keyboard opens, so
+feedback on a form stays visible. Set `showProgressIndicator: true` to show a
+thin bar that empties over the snackbar's duration; `progressIndicatorColor`
+changes its color.
+
 ### Use rich or custom content
 
 For styled runs of text, pass an `InlineSpan`:
@@ -224,7 +235,8 @@ content.
 | `maxWidth` | `double?` | `480` on wide screens |
 | `actionButton` | `Widget?` | `null` |
 | `safeArea` | `bool?` | `true` |
-| `barrierBlur` / `barrierColor` | `double?` / `Color?` | `0` / `null` |
+| `showProgressIndicator` | `bool?` | `false` |
+| `barrierBlur` / `barrierColor` | `double?` / `Color?` | `0` / `null` — setting either shows the barrier |
 
 ### `FabrikSnackbarConfig`
 

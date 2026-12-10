@@ -27,10 +27,12 @@ import 'text_scaling.dart';
 /// Once in place, use `context.layout` anywhere below to access
 /// device classification, orientation, and text scaler.
 class FabrikLayout extends StatelessWidget {
+  /// The subtree that can read layout data with `context.layout`.
   final Widget child;
 
   /// Breakpoint thresholds for device classification. Defaults to
-  /// `FabrikBreakpoints()` (mobile < 600, tablet < 1024, desktop ≥ 1024).
+  /// `FabrikBreakpoints()`: mobile below 600, tablet below 1024, desktop below
+  /// 1440, and large desktop from 1440 up.
   final FabrikBreakpoints breakpoints;
 
   /// Whether to apply device-aware minimum text scaling. Defaults to `false`.

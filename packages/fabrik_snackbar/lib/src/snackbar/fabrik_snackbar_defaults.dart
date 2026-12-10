@@ -1,3 +1,5 @@
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// Default values used by [FabrikSnackbar] when no overrides are provided.
@@ -11,6 +13,9 @@ class FabrikSnackbarDefaults {
 
   /// Default duration before the snackbar auto-dismisses.
   static const Duration defaultDuration = Duration(seconds: 3);
+
+  /// Default background color of a [FabrikSnackbarConfig].
+  static const Color defaultBackgroundColor = Color(0xFF323232);
 
   // ─────────────────────────────────────────────────────
   // Icon
@@ -32,7 +37,7 @@ class FabrikSnackbarDefaults {
   /// Default margin around the snackbar container.
   static const EdgeInsets defaultMargin = EdgeInsets.symmetric(
     horizontal: 16,
-    vertical: 12,
+    vertical: 8,
   );
 
   /// Default internal padding within the snackbar.
@@ -43,7 +48,7 @@ class FabrikSnackbarDefaults {
 
   /// Default border radius for rounded snackbar corners.
   static const BorderRadius defaultBorderRadius = BorderRadius.all(
-    Radius.circular(12),
+    Radius.circular(8),
   );
 
   // ─────────────────────────────────────────────────────
@@ -53,8 +58,9 @@ class FabrikSnackbarDefaults {
   /// Default blur value for background if blur is enabled.
   static const double defaultBarrierBlur = 0.0;
 
-  /// Default color for background overlay when interaction is blocked.
-  static const Color defaultBarrierColor = Colors.black38;
+  /// Default tint of the full-screen barrier when interaction is blocked and
+  /// no [FabrikSnackbarConfig.barrierColor] is given.
+  static const Color defaultBarrierColor = Color(0x50000000);
 
   // ─────────────────────────────────────────────────────
   // Text

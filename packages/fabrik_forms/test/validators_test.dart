@@ -242,6 +242,19 @@ void main() {
       expect(v('https://example.com'), isNull);
     });
 
+    test('accepts long top-level domains', () {
+      expect(validator('https://studio.photography'), isNull);
+      expect(validator('https://example.international/about'), isNull);
+    });
+
+    test('accepts upper-case schemes and hosts', () {
+      expect(validator('HTTPS://Example.COM'), isNull);
+      expect(
+        const UrlValidator(requireHttps: true)('HTTPS://example.com'),
+        isNull,
+      );
+    });
+
     test('trims input before validation', () {
       expect(validator('  https://example.com  '), isNull);
     });

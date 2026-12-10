@@ -1,3 +1,5 @@
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// Defines the base color tokens for the design system.

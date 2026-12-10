@@ -1,4 +1,6 @@
 import 'package:fabrik_theme/fabrik_theme.dart';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -104,8 +106,10 @@ void main() {
         TypographyTokens.displayLarge.letterSpacing,
       );
       expect(t.bodyMedium.fontSize, TypographyTokens.bodyMedium.fontSize);
-      expect(t.bodyMedium.letterSpacing,
-          TypographyTokens.bodyMedium.letterSpacing);
+      expect(
+        t.bodyMedium.letterSpacing,
+        TypographyTokens.bodyMedium.letterSpacing,
+      );
     });
 
     test('is callable with no arguments', () {

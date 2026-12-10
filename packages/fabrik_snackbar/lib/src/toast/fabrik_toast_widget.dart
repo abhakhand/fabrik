@@ -1,4 +1,6 @@
 import 'dart:async';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'fabrik_toast_config.dart';
 
@@ -85,7 +87,13 @@ class _FabrikToastWidgetState extends State<FabrikToastWidget>
 
   @override
   Widget build(BuildContext context) {
+    // Keep a bottom toast above the on-screen keyboard.
+    final keyboardInset = widget.config.position.isBottom
+        ? MediaQuery.viewInsetsOf(context).bottom
+        : 0.0;
+
     return SafeArea(
+      minimum: EdgeInsets.only(bottom: keyboardInset),
       child: Align(
         alignment: _getAlignment(),
         child: Padding(
@@ -119,11 +127,15 @@ class _FabrikToastWidgetState extends State<FabrikToastWidget>
                             color: widget.config.iconColor,
                             size: widget.config.iconSize,
                           ),
-                        Text(
-                          widget.config.message,
-                          style: TextStyle(
-                            color: widget.config.textColor,
-                            fontSize: widget.config.fontSize,
+                        // Flexible lets a long message wrap instead of
+                        // overflowing the row.
+                        Flexible(
+                          child: Text(
+                            widget.config.message,
+                            style: TextStyle(
+                              color: widget.config.textColor,
+                              fontSize: widget.config.fontSize,
+                            ),
                           ),
                         ),
                       ],

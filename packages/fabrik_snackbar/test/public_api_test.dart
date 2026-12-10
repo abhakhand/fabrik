@@ -5,6 +5,8 @@
 // from the public API's parameter lists but were never exported, so the
 // customization example in the README did not compile for users.
 import 'package:fabrik_snackbar/fabrik_snackbar.dart';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -40,7 +42,10 @@ void main() {
     });
 
     test('config classes are exported', () {
-      expect(const FabrikSnackbarConfig(title: 'x'), isA<FabrikSnackbarConfig>());
+      expect(
+        const FabrikSnackbarConfig(title: 'x'),
+        isA<FabrikSnackbarConfig>(),
+      );
       expect(const FabrikToastConfig(message: 'x'), isA<FabrikToastConfig>());
     });
 

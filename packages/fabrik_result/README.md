@@ -31,7 +31,7 @@ failure case is handled.
 
 ```yaml
 dependencies:
-  fabrik_result: ^1.1.0
+  fabrik_result: ^1.1.1
 ```
 
 ```sh

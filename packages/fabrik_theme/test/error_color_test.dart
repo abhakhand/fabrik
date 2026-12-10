@@ -1,4 +1,6 @@
 import 'package:fabrik_theme/fabrik_theme.dart';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -87,7 +89,10 @@ void main() {
           home: Builder(
             builder: (context) {
               seen = context.colors.error;
-              return Text('failed', style: TextStyle(color: context.colors.error));
+              return Text(
+                'failed',
+                style: TextStyle(color: context.colors.error),
+              );
             },
           ),
         ),

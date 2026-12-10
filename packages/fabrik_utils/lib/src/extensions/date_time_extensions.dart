@@ -1,30 +1,40 @@
 import 'package:intl/intl.dart';
 
+/// Whether [a] and [b] fall on the same calendar day.
+bool _isSameDay(DateTime a, DateTime b) =>
+    a.year == b.year && a.month == b.month && a.day == b.day;
+
+/// Pads [value] with leading zeros to [width] digits, always in ASCII.
+String _pad(int value, [int width = 2]) => value.toString().padLeft(width, '0');
+
 /// Extension methods on [DateTime] for commonly used formatted date strings.
 ///
 /// These use the `intl` package under the hood and are safe to use on all platforms.
 /// Make sure to call `initializeDateFormatting()` in `main()` if using custom locales.
 extension DateTimeX on DateTime {
-  /// Checks if the date is today.
-  bool get isToday {
-    final now = DateTime.now();
-    return year == now.year && month == now.month && day == now.day;
-  }
+  /// Checks if the date is today, in the device's local time zone.
+  ///
+  /// A UTC [DateTime] is converted to local time first, so a timestamp from
+  /// an API is compared against the user's calendar, not UTC's.
+  bool get isToday => _isSameDay(toLocal(), DateTime.now());
 
-  /// Checks if the date is tomorrow.
+  /// Checks if the date is tomorrow, in the device's local time zone.
+  ///
+  /// Tomorrow is the next calendar day, not "now plus 24 hours", so the
+  /// answer stays right on days that are 23 or 25 hours long because of a
+  /// daylight-saving change.
   bool get isTomorrow {
-    final tomorrow = DateTime.now().add(const Duration(days: 1));
-    return year == tomorrow.year &&
-        month == tomorrow.month &&
-        day == tomorrow.day;
+    final now = DateTime.now();
+    return _isSameDay(toLocal(), DateTime(now.year, now.month, now.day + 1));
   }
 
-  /// Checks if the date is yesterday.
+  /// Checks if the date is yesterday, in the device's local time zone.
+  ///
+  /// Like [isTomorrow], this uses the previous calendar day, so it is not
+  /// thrown off by daylight-saving changes.
   bool get isYesterday {
-    final yesterday = DateTime.now().subtract(const Duration(days: 1));
-    return year == yesterday.year &&
-        month == yesterday.month &&
-        day == yesterday.day;
+    final now = DateTime.now();
+    return _isSameDay(toLocal(), DateTime(now.year, now.month, now.day - 1));
   }
 
   /// Checks if the date falls on a weekday (Monday to Friday).
@@ -87,7 +97,7 @@ extension DateTimeX on DateTime {
   /// e.g. "11:40 PM"
   String get time12Hour => DateFormat.jm().format(this);
 
-  /// e.g. "14 Sep 1999"
+  /// e.g. "Sep 14, 1999" in `en_US`, "14 Sep 1999" in `en_GB`.
   String get dayMonthYear => DateFormat.yMMMd().format(this);
 
   /// e.g. "Mon, Sep 14, 1999"
@@ -124,10 +134,15 @@ extension DateTimeX on DateTime {
   String get hourMinute24h => DateFormat.Hm().format(this);
 
   /// e.g. "2023-05-15"
-  String get isoDate => DateFormat('yyyy-MM-dd').format(this);
+  ///
+  /// Always uses ASCII digits, whatever `Intl.defaultLocale` is, so the result
+  /// is safe to send to APIs and store.
+  String get isoDate => '${_pad(year, 4)}-${_pad(month)}-${_pad(day)}';
 
   /// e.g. "2023-05-15T23:59"
-  String get isoDateTime => DateFormat("yyyy-MM-dd'T'HH:mm").format(this);
+  ///
+  /// Always uses ASCII digits, like [isoDate]. No time zone is appended.
+  String get isoDateTime => '${isoDate}T${_pad(hour)}:${_pad(minute)}';
 
   /// Returns `true` if this DateTime falls between [start] and [end] (inclusive).
   ///
@@ -146,7 +161,10 @@ extension DateTimeX on DateTime {
   /// ```dart
   /// DateTime(2024, 6, 15, 14, 30).startOfDay // 2024-06-15 00:00:00.000
   /// ```
-  DateTime get startOfDay => DateTime(year, month, day);
+  ///
+  /// A UTC date stays in UTC.
+  DateTime get startOfDay =>
+      isUtc ? DateTime.utc(year, month, day) : DateTime(year, month, day);
 
   /// Returns a new DateTime set to 23:59:59.999 on the same day.
   ///
@@ -154,7 +172,11 @@ extension DateTimeX on DateTime {
   /// ```dart
   /// DateTime(2024, 6, 15, 14, 30).endOfDay // 2024-06-15 23:59:59.999
   /// ```
-  DateTime get endOfDay => DateTime(year, month, day, 23, 59, 59, 999);
+  ///
+  /// A UTC date stays in UTC.
+  DateTime get endOfDay => isUtc
+      ? DateTime.utc(year, month, day, 23, 59, 59, 999)
+      : DateTime(year, month, day, 23, 59, 59, 999);
 
   /// Returns a new DateTime set to midnight on the most recent Monday.
   ///
@@ -164,8 +186,12 @@ extension DateTimeX on DateTime {
   /// ```dart
   /// DateTime(2024, 6, 19).startOfWeek // 2024-06-17 (Monday)
   /// ```
+  ///
+  /// A UTC date stays in UTC.
   DateTime get startOfWeek {
     final daysFromMonday = weekday - DateTime.monday;
-    return DateTime(year, month, day - daysFromMonday);
+    return isUtc
+        ? DateTime.utc(year, month, day - daysFromMonday)
+        : DateTime(year, month, day - daysFromMonday);
   }
 }

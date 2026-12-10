@@ -254,9 +254,7 @@ extension EitherExtensions<L, R> on Either<L, R> {
   /// });
   /// ```
   void onRight(void Function(R value) action) {
-    if (this is Right<L, R>) {
-      action((this as Right<L, R>).value);
-    }
+    if (this case Right(:final value)) action(value);
   }
 
   /// Executes [action] if this is a [Left].
@@ -271,32 +269,27 @@ extension EitherExtensions<L, R> on Either<L, R> {
   /// });
   /// ```
   void onLeft(void Function(L value) action) {
-    if (this is Left<L, R>) {
-      action((this as Left<L, R>).value);
-    }
+    if (this case Left(:final value)) action(value);
   }
 
   /// Returns the [Right] value or `null` if this is a [Left].
   ///
   /// This is useful when working with imperative code where `null`
   /// is an acceptable representation of absence.
-  R? get rightOrNull {
-    if (this is Right<L, R>) {
-      return (this as Right<L, R>).value;
-    }
-    return null;
-  }
+  R? get rightOrNull => switch (this) {
+    Right(:final value) => value,
+    Left() => null,
+  };
 
   /// Returns the [Left] value or `null` if this is a [Right].
   ///
   /// Example:
   /// ```dart
-  /// result.leftOrNull?.let((failure) => logError(failure));
+  /// final failure = result.leftOrNull;
+  /// if (failure != null) logError(failure);
   /// ```
-  L? get leftOrNull {
-    if (this is Left<L, R>) {
-      return (this as Left<L, R>).value;
-    }
-    return null;
-  }
+  L? get leftOrNull => switch (this) {
+    Left(:final value) => value,
+    Right() => null,
+  };
 }

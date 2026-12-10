@@ -1,8 +1,15 @@
 name: fabrik_forms
 description: "A clean, UI-agnostic form state and validation system for Flutter."
-version: 0.2.0
+version: 0.2.1
 homepage: https://fabriktool.com
 repository: https://github.com/abhakhand/fabrik/tree/main/packages/fabrik_forms
+
+topics:
+  - form
+  - validation
+  - validator
+  - input
+  - state
 
 environment:
   sdk: ^3.10.4

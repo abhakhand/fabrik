@@ -1,3 +1,5 @@
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// Configuration class for showing a [FabrikToast].

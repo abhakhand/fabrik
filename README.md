@@ -38,8 +38,8 @@ ignore the rest.
 
 ```yaml
 dependencies:
-  fabrik_theme: ^1.1.0
-  fabrik_layout: ^1.2.0
+  fabrik_theme: ^1.1.1
+  fabrik_layout: ^1.2.1
 ```
 
 ## Tooling

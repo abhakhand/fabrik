@@ -119,10 +119,9 @@ class FabrikCasing {
   }
 
   String _buildSeparated(String separator, {bool upper = false}) {
-    final words =
-        upper
-            ? _segments.map((w) => w.toUpperCase())
-            : _segments.map((w) => w.toLowerCase());
+    final words = upper
+        ? _segments.map((w) => w.toUpperCase())
+        : _segments.map((w) => w.toLowerCase());
     return words.join(separator);
   }
 }

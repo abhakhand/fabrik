@@ -27,6 +27,8 @@ FabrikToast.show(context, message: 'Copied to clipboard');
 - Lightweight **Toast** for simple inline messages
 - Flexible content — plain text, rich text (`TextSpan`), or custom widgets
 - Top / bottom positioning with **safe area** support
+- Stays above the on-screen keyboard
+- Optional countdown bar that empties over the snackbar's duration
 - Optional full-screen barrier with blur for modal-style feedback
 - No setup, no extensions, no init code — just call it
 
@@ -36,7 +38,7 @@ FabrikToast.show(context, message: 'Copied to clipboard');
 
 ```yaml
 dependencies:
-  fabrik_snackbar: ^0.1.8
+  fabrik_snackbar: ^0.2.0
 ```
 
 ```sh

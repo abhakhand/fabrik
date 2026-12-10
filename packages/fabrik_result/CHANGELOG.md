@@ -6,6 +6,18 @@ The format is based on **Keep a Changelog**, and this project adheres to **seman
 
 ---
 
+## 1.1.1
+
+### Fixes
+
+- **Fix:** `Unit` now has value equality. `Unit() == unit` was `false` when either side was not a compile-time constant, so a test like `expect(result, right(Unit()))` failed against `right(unit)`.
+- **Docs:** The `leftOrNull` example used `.let`, which does not exist in Dart. It now shows a plain null check.
+
+### Internal
+
+- `onLeft`, `onRight`, `leftOrNull` and `rightOrNull` use pattern matching instead of type checks and casts. Behaviour is unchanged.
+- **Tooling:** Added pub.dev topics so the package is easier to find. Code formatted with the current `dart format`. Analyzed and tested on Flutter 3.50 and Dart 3.14.
+
 ## 1.1.0
 
 A purely additive release. Nothing was removed or renamed, so upgrading from

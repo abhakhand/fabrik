@@ -84,12 +84,7 @@ final class Throttle<T> extends Stream<ThrottleStatus>
     });
 
     _stateController.add(ThrottleStatus.busy);
-
-    try {
-      return func();
-    } on Object {
-      rethrow;
-    }
+    return func();
   }
 
   @override

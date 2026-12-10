@@ -1,4 +1,7 @@
+import 'package:fabrik_snackbar/src/snackbar/fabrik_snackbar_defaults.dart';
 import 'package:fabrik_snackbar/src/snackbar/fabrik_snackbar_helpers.dart';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// Configuration for displaying a [FabrikSnackbar].
@@ -34,12 +37,12 @@ class FabrikSnackbarConfig {
     this.richMessage,
     this.icon,
     this.actionButton,
-    this.duration = const Duration(seconds: 3),
-    this.backgroundColor = const Color(0xFF323232),
+    this.duration = FabrikSnackbarDefaults.defaultDuration,
+    this.backgroundColor = FabrikSnackbarDefaults.defaultBackgroundColor,
     this.backgroundGradient,
-    this.borderRadius = const BorderRadius.all(Radius.circular(8)),
-    this.margin = const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-    this.padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    this.borderRadius = FabrikSnackbarDefaults.defaultBorderRadius,
+    this.margin = FabrikSnackbarDefaults.defaultMargin,
+    this.padding = FabrikSnackbarDefaults.defaultPadding,
     this.maxWidth,
     this.position = FabrikSnackbarPosition.bottom,
     this.style = FabrikSnackbarStyle.floating,
@@ -52,14 +55,14 @@ class FabrikSnackbarConfig {
     this.blockBackgroundInteraction = false,
     this.onTap,
     this.onDismissed,
-  })  : assert(
-          title == null || richTitle == null,
-          'Provide either title or richTitle, not both.',
-        ),
-        assert(
-          message == null || richMessage == null,
-          'Provide either message or richMessage, not both.',
-        );
+  }) : assert(
+         title == null || richTitle == null,
+         'Provide either title or richTitle, not both.',
+       ),
+       assert(
+         message == null || richMessage == null,
+         'Provide either message or richMessage, not both.',
+       );
 
   /// Title text as a simple [String].
   final String? title;
@@ -132,10 +135,11 @@ class FabrikSnackbarConfig {
   /// Whether to respect [SafeArea] paddings (e.g., avoid notches).
   final bool safeArea;
 
-  /// Whether to show a progress indicator below the message.
+  /// Whether to show a thin bar under the content that empties over
+  /// [duration], showing how long the snackbar has left.
   final bool showProgressIndicator;
 
-  /// Color of the progress indicator (if shown).
+  /// Color of the progress bar. Defaults to white.
   final Color? progressIndicatorColor;
 
   /// Blur sigma applied to the full-screen barrier when
@@ -143,8 +147,9 @@ class FabrikSnackbarConfig {
   final double barrierBlur;
 
   /// Tint color of the full-screen barrier when [blockBackgroundInteraction]
-  /// is true. Defaults to a semi-transparent black when [barrierBlur] is also
-  /// non-zero; has no visual effect if both are at their defaults.
+  /// is true. When only [barrierBlur] is set, the barrier uses
+  /// [FabrikSnackbarDefaults.defaultBarrierColor]. With neither set, the
+  /// barrier is invisible but still blocks taps.
   final Color? barrierColor;
 
   /// Whether to block user interaction with widgets behind the snackbar.

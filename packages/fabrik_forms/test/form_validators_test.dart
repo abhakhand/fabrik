@@ -79,9 +79,7 @@ void main() {
           'a': FabrikField<String>(value: 'x'),
           'b': FabrikField<String>(value: 'y'),
         },
-        validators: [
-          const FieldsMatchValidator(field: 'a', matchField: 'b'),
-        ],
+        validators: [const FieldsMatchValidator(field: 'a', matchField: 'b')],
       );
 
       expect(form.formError, 'Fields do not match');
@@ -115,10 +113,7 @@ void main() {
       Map<String, dynamic>? seen;
 
       FabrikForm(
-        {
-          'a': FabrikField<String>(value: 'x'),
-          'b': FabrikField<int>(value: 1),
-        },
+        {'a': FabrikField<String>(value: 'x'), 'b': FabrikField<int>(value: 1)},
         validators: [
           FabrikFormRule((values) {
             seen = values;

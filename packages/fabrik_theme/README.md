@@ -34,7 +34,7 @@ Text('Last updated', style: context.typography.bodySmallSecondary)
 
 ```yaml
 dependencies:
-  fabrik_theme: ^1.1.0
+  fabrik_theme: ^1.1.1
 ```
 
 ```sh

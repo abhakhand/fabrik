@@ -1,5 +1,5 @@
 import 'package:fabrik_utils/fabrik_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -14,8 +14,9 @@ void main() {
       final controller = ScrollController();
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: ListView.builder(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: ListView.builder(
             controller: controller,
             itemCount: 100,
             itemBuilder: (_, i) => SizedBox(height: 50, child: Text('$i')),
@@ -31,8 +32,9 @@ void main() {
       final controller = ScrollController();
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: ListView.builder(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: ListView.builder(
             controller: controller,
             itemCount: 100,
             itemBuilder: (_, i) => SizedBox(height: 50, child: Text('$i')),
@@ -53,8 +55,9 @@ void main() {
       final controller = ScrollController();
 
       await tester.pumpWidget(
-        MaterialApp(
-          home: ListView.builder(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: ListView.builder(
             controller: controller,
             itemCount: 100,
             itemBuilder: (_, i) => SizedBox(height: 50, child: Text('$i')),

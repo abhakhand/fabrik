@@ -1,4 +1,6 @@
 import 'package:fabrik_snackbar/fabrik_snackbar.dart';
+// Kept until the material_ui migration; see AGENTS.md.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -176,7 +178,10 @@ void main() {
       final message = tester.widget<Text>(find.text('Body'));
 
       expect(title.style, FabrikSnackbarDefaults.defaultTitleStyle);
-      expect(title.style?.fontSize, FabrikSnackbarDefaults.defaultTitleFontSize);
+      expect(
+        title.style?.fontSize,
+        FabrikSnackbarDefaults.defaultTitleFontSize,
+      );
       expect(
         title.style?.fontWeight,
         FabrikSnackbarDefaults.defaultTitleFontWeight,
@@ -204,10 +209,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(
-        tester.widget<Text>(find.text('Config')).style?.fontSize,
-        20,
-      );
+      expect(tester.widget<Text>(find.text('Config')).style?.fontSize, 20);
 
       await tester.pumpAndSettle(const Duration(seconds: 4));
     });

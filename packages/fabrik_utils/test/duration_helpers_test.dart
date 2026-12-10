@@ -16,7 +16,10 @@ void main() {
 
     test('shows hours when alwaysShowHours is true', () {
       expect(
-        formatDuration(const Duration(minutes: 4, seconds: 5), alwaysShowHours: true),
+        formatDuration(
+          const Duration(minutes: 4, seconds: 5),
+          alwaysShowHours: true,
+        ),
         '00:04:05',
       );
     });
@@ -30,10 +33,7 @@ void main() {
     });
 
     test('handles zero duration with alwaysShowHours', () {
-      expect(
-        formatDuration(Duration.zero, alwaysShowHours: true),
-        '00:00:00',
-      );
+      expect(formatDuration(Duration.zero, alwaysShowHours: true), '00:00:00');
     });
 
     test('handles large durations', () {

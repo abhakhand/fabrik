@@ -24,7 +24,7 @@ formatDuration(elapsed)             // '01:23:45'
 
 ```yaml
 dependencies:
-  fabrik_utils: ^0.2.0
+  fabrik_utils: ^0.3.0
 ```
 
 ```dart
@@ -82,8 +82,8 @@ dueAt.timeAgo                 // 'in 5 mins' · 'tomorrow' · 'in 3 days'
 Named getters over `intl`, so you do not memorise format strings:
 
 ```dart
-date.isoDate                  // '2026-06-15'
-date.dayMonthYear             // '15 Jun 2026'
+date.isoDate                  // '2026-06-15', ASCII digits in every locale
+date.dayMonthYear             // 'Jun 15, 2026' in en_US, '15 Jun 2026' in en_GB
 date.fullWithWeekday          // 'Monday, June 15, 2026'
 date.shortDateTime            // 'Jun 15, 2026 11:40 PM'
 date.time12Hour               // '11:40 PM'
@@ -105,6 +105,11 @@ date.startOfDay               // 00:00:00.000
 date.endOfDay                 // 23:59:59.999
 date.startOfWeek              // midnight on the most recent Monday
 ```
+
+The day checks compare against the device's local calendar, converting UTC
+timestamps first, and use calendar days rather than "now plus 24 hours", so
+they stay correct across daylight-saving changes. The date math keeps a UTC
+date in UTC.
 
 ## Durations
 
