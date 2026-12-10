@@ -1,10 +1,8 @@
 name: fabrik_calendar
-description: "A headless calendar for Flutter: date-safe month grids, selection and range logic, with builders to render your own UI."
-version: 0.0.1
+description: "A headless Flutter calendar: month grids that follow the locale's week start, single, multiple and range selection, and builders for your own day UI."
+version: 0.1.0
 homepage: https://fabriktool.com
 repository: https://github.com/abhakhand/fabrik/tree/main/packages/fabrik_calendar
-# In development. Remove this line when the first version is ready to publish.
-publish_to: none
 
 topics:
   - calendar
@@ -19,6 +17,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  intl: ^0.20.2
 
 dev_dependencies:
   flutter_test:

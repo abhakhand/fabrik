@@ -1,0 +1,220 @@
+---
+title: fabrik_calendar
+description: A headless Flutter calendar with locale-aware weeks, single, multiple and range selection, and builders for your own day UI.
+head:
+  - tag: title
+    content: fabrik_calendar — headless Flutter calendar and date range picker
+---
+
+[![pub.dev](https://img.shields.io/pub/v/fabrik_calendar.svg?label=pub)](https://pub.dev/packages/fabrik_calendar)
+
+Calendars look simple and fail in quiet ways: the week starts on Sunday for
+users who expect Monday, a date range is one day short after the clocks
+change, a booking range runs over a closed day, and screen readers announce
+"10" instead of a date. `fabrik_calendar` handles those parts and leaves the
+look to you.
+
+```dart
+final controller = FabrikCalendarController(
+  selectionMode: FabrikCalendarSelectionMode.range,
+  firstDate: DateTime.now(),
+  isDayEnabled: (day) => day.weekday != DateTime.sunday,
+);
+
+FabrikMonthView(
+  controller: controller,
+  dayBuilder: (context, day) => MyDay(day),
+);
+```
+
+## Installation
+
+```yaml
+dependencies:
+  fabrik_calendar: ^0.1.0
+```
+
+```dart
+import 'package:fabrik_calendar/fabrik_calendar.dart';
+```
+
+## Quick start
+
+Create a controller and dispose it with your state, like a
+`TextEditingController`:
+
+```dart
+class _BookingPageState extends State<BookingPage> {
+  final controller = FabrikCalendarController();
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FabrikMonthView(
+    controller: controller,
+    onDaySelected: (day) => print('Picked $day'),
+  );
+}
+```
+
+Without builders, `FabrikMonthView` draws a plain, unstyled calendar so you
+can try it out. Read the selection back from the controller:
+
+```dart
+controller.selectedDate;   // single mode
+controller.selectedDates;  // multiple mode, earliest first
+controller.rangeStart;     // range mode
+controller.rangeEnd;       // null until the user picks the end
+```
+
+## Guides
+
+### Draw your own days
+
+`dayBuilder` receives a `FabrikCalendarDay` and only has to draw it. The view
+handles taps, the week layout and screen reader labels.
+
+```dart
+FabrikMonthView(
+  controller: controller,
+  dayBuilder: (context, day) {
+    final colors = Theme.of(context).colorScheme;
+    final isEnd = day.isRangeStart || day.isRangeEnd;
+    return Container(
+      margin: const EdgeInsets.all(4),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: isEnd ? colors.primary : null,
+        border: day.isToday ? Border.all(color: colors.primary) : null,
+      ),
+      child: Text(
+        '${day.date.day}',
+        style: TextStyle(color: isEnd ? colors.onPrimary : null),
+      ),
+    );
+  },
+)
+```
+
+`day.isInRange` is true for every day of the range, ends included, so you can
+draw a band behind it. The
+[example app](https://github.com/abhakhand/fabrik/tree/main/packages/fabrik_calendar/example)
+has a complete range picker.
+
+`headerBuilder` and `weekdayBuilder` replace the month title row and the
+weekday names. Return `SizedBox.shrink()` from either to hide it.
+
+### Choose a selection mode
+
+| Mode | A tap on a day… |
+| --- | --- |
+| `single` (default) | Selects it, replacing the previous day |
+| `multiple` | Adds it, or removes it if it was selected |
+| `range` | Starts a range, or ends the one that has a start |
+
+In range mode, picking an end before the start swaps the two. If the range
+would contain a disabled day, the tap starts a new range from that day
+instead, so a booking can never run over a closed day.
+
+From code, use `select(day)`, `selectRange(start, end)` or
+`clearSelection()`, or pass `selectedDate`, `selectedDates`, `rangeStart` and
+`rangeEnd` to the constructor.
+
+### Limit the days that can be picked
+
+```dart
+FabrikCalendarController(
+  firstDate: DateTime.now(),
+  lastDate: DateTime.now().add(const Duration(days: 90)),
+  isDayEnabled: (day) => !bookedDays.contains(day),
+);
+```
+
+Disabled days cannot be selected, and the view cannot move to a month outside
+`firstDate` and `lastDate`. The `day` passed to `isDayEnabled` is always local
+midnight, so it compares equal to `DateTime(year, month, day)`.
+
+### Locale and first day of the week
+
+The view uses the app's locale, or its `locale` parameter. The locale sets
+the first day of the week, the month title and the weekday names. Pass
+`firstDayOfWeek: DateTime.monday` to fix the week start yourself.
+
+Locales without their own data fall back to their language (`de_AT` to `de`),
+then to English.
+
+### Dates and time zones
+
+The calendar works with calendar days, not moments in time. Every date it
+returns is local midnight, and dates you pass in are read by their year,
+month and day, so a UTC date keeps its UTC day.
+
+When you count days between two dates yourself, compare them in UTC:
+
+```dart
+final days = DateTime.utc(end.year, end.month, end.day)
+    .difference(DateTime.utc(start.year, start.month, start.day))
+    .inDays;
+```
+
+`end.difference(start).inDays` can be one short, because two local midnights
+are 23 hours apart on the day the clocks go forward.
+
+### Use the logic without the widget
+
+```dart
+final month = FabrikCalendarMonth(2026, 12);
+final weeks = month.weeks(firstDayOfWeek: DateTime.monday, sixWeeks: true);
+
+for (final week in weeks) {
+  for (final date in week) {
+    final day = controller.dayState(date, month: month);
+  }
+}
+```
+
+Pass `clock: () => DateTime(2026, 12, 10)` to the controller to fix "today"
+in tests.
+
+## API reference
+
+### FabrikCalendarController
+
+| Member | Description |
+| --- | --- |
+| `selectionMode` | `single`, `multiple` or `range` |
+| `firstDate`, `lastDate` | Bounds for selection and navigation |
+| `month` | The `FabrikCalendarMonth` on show |
+| `showMonth(month)`, `showNextMonth()`, `showPreviousMonth()` | Change month, kept within the bounds |
+| `canShowNextMonth`, `canShowPreviousMonth` | Whether the bounds allow moving |
+| `select(day)` | Applies a tap; returns whether the selection changed |
+| `selectRange(start, [end])` | Sets a range from code |
+| `clearSelection()` | Removes the selection |
+| `selectedDate`, `selectedDates`, `rangeStart`, `rangeEnd` | The selection |
+| `isEnabled(day)`, `isSelected(day)`, `isInRange(day)` | Per-day checks |
+| `dayState(day, {month})` | The `FabrikCalendarDay` for a day |
+
+### FabrikMonthView
+
+| Parameter | Default | Description |
+| --- | --- | --- |
+| `controller` | required | The controller |
+| `dayBuilder` | plain day | Draws each day |
+| `headerBuilder` | title and arrows | Draws the header |
+| `weekdayBuilder` | short names | Draws the weekday names |
+| `onDaySelected` | — | Called after a tap changes the selection |
+| `locale` | app locale | Locale for names and week start |
+| `firstDayOfWeek` | from locale | A `DateTime` weekday constant |
+| `sixWeeks` | `true` | Keep the height constant between months |
+| `showOutsideDays` | `true` | Show days of the months on either side |
+| `dayHeight` | `48` | Height of each row of days |
+
+## Not included yet
+
+Week and day views, events, swiping between months and keyboard navigation.
+[Open an issue](https://github.com/abhakhand/fabrik/issues) if you need one.

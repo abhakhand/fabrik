@@ -24,7 +24,7 @@ fabrik/, bricks/  Old CLI and mason bricks. Not maintained; do not change them.
 | `fabrik_snackbar` | Overlay-based snackbars and toasts, no `Scaffold` needed | Flutter |
 | `fabrik_utils` | DateTime and String extensions, debounce, throttle | Flutter, `intl` |
 | `fabrik_result` | `Either`, `Option`, `Unit` | Nothing (pure Dart) |
-| `fabrik_calendar` | Headless calendar, in development and not published | Flutter |
+| `fabrik_calendar` | Headless calendar: month grids, selection, builders | Flutter, `intl` |
 
 ## Rules
 

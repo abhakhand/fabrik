@@ -32,6 +32,7 @@ adopt one at a time.
 | [`fabrik_snackbar`](packages/fabrik_snackbar) | [![pub](https://img.shields.io/pub/v/fabrik_snackbar.svg?label=%20)](https://pub.dev/packages/fabrik_snackbar) | Snackbars and toasts with no `Scaffold` requirement |
 | [`fabrik_utils`](packages/fabrik_utils) | [![pub](https://img.shields.io/pub/v/fabrik_utils.svg?label=%20)](https://pub.dev/packages/fabrik_utils) | The helpers every app hand-rolls: `timeAgo`, casing, debounce, throttle |
 | [`fabrik_result`](packages/fabrik_result) | [![pub](https://img.shields.io/pub/v/fabrik_result.svg?label=%20)](https://pub.dev/packages/fabrik_result) | Failures visible in the type signature, in pure Dart |
+| [`fabrik_calendar`](packages/fabrik_calendar) | [![pub](https://img.shields.io/pub/v/fabrik_calendar.svg?label=%20)](https://pub.dev/packages/fabrik_calendar) | Date and range pickers that follow the locale and survive clock changes, drawn your way |
 
 Nothing here depends on anything else. Install what solves your problem and
 ignore the rest.

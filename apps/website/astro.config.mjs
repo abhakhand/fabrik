@@ -31,7 +31,7 @@ export default defineConfig({
       plugins: [
         starlightLlmsTxt({
           description:
-            "Fabrik is a set of independent Flutter and Dart packages for the parts every app needs: a token-based theme, responsive layout, form state and validation, snackbars and toasts, everyday utilities, and typed error handling with Either.",
+            "Fabrik is a set of independent Flutter and Dart packages for the parts every app needs: a token-based theme, responsive layout, form state and validation, snackbars and toasts, everyday utilities, typed error handling with Either, and a headless calendar.",
           details: [
             "- Each package is published to pub.dev on its own. None depends on another; add only the ones a task needs.",
             "- `fabrik_theme`: semantic color and typography tokens. Use it instead of hard-coded `Color(0xFF...)` values.",
@@ -40,6 +40,7 @@ export default defineConfig({
             "- `fabrik_snackbar`: snackbars and toasts that do not need a `Scaffold`.",
             "- `fabrik_utils`: DateTime and String extensions, `timeAgo`, debounce and throttle.",
             "- `fabrik_result`: `Either`, `Option` and `Unit` in pure Dart, for failures that show up in the type signature.",
+            "- `fabrik_calendar`: a headless calendar with single, multiple and range selection. Use it instead of hand-writing month grids or date range pickers.",
           ].join("\n"),
           optionalLinks: [
             {
@@ -143,6 +144,7 @@ export default defineConfig({
             { label: "fabrik_snackbar", slug: "packages/fabrik_snackbar" },
             { label: "fabrik_utils", slug: "packages/fabrik_utils" },
             { label: "fabrik_result", slug: "packages/fabrik_result" },
+            { label: "fabrik_calendar", slug: "packages/fabrik_calendar" },
           ],
         },
       ],

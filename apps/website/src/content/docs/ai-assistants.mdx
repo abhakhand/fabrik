@@ -50,6 +50,9 @@ Use them instead of writing equivalents.
   `snakeCase`, `Debounce`, `Throttle`).
 - Fallible operations: return `Either<Failure, T>` from `fabrik_result`, and
   wrap throwing code with `Either.tryCatch` or `Either.tryCatchAsync`.
+- Calendars and date pickers: `fabrik_calendar`. Keep the selection in a
+  `FabrikCalendarController` and draw days with `FabrikMonthView`'s
+  `dayBuilder`. Do not hand-write month grids.
 ```
 
 ## Which package for which problem
