@@ -1,0 +1,128 @@
+/*
+ * Fabrik design tokens, layered on Starlight's own variables.
+ *
+ * Starlight names its text colours by contrast, not by hue: `--sl-color-white`
+ * is the strongest text colour and `--sl-color-black` the page background, in
+ * both themes. The `--fk-*` variables are Fabrik's own, used by the home page
+ * and the docs polish in docs.css.
+ */
+
+:root {
+  --sl-font: "Geist Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --sl-font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo,
+    monospace;
+
+  --sl-content-width: 48rem;
+  --sl-sidebar-width: 17rem;
+  --sl-nav-height: 3.75rem;
+
+  --fk-radius-sm: 0.5rem;
+  --fk-radius: 0.75rem;
+  --fk-radius-lg: 1.25rem;
+  --fk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fk-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Dark theme (Starlight's default) ----------------------------------------- */
+:root {
+  --sl-color-white: #f5f7fb;
+  --sl-color-gray-1: #e3e7ef;
+  --sl-color-gray-2: #c2c9d6;
+  --sl-color-gray-3: #8b94a7;
+  --sl-color-gray-4: #5c6577;
+  --sl-color-gray-5: #2b3140;
+  --sl-color-gray-6: #161a23;
+  --sl-color-black: #0a0c11;
+
+  --sl-color-accent-low: #10213f;
+  --sl-color-accent: #60a5fa;
+  --sl-color-accent-high: #bfdbfe;
+
+  --sl-color-bg-nav: rgb(10 12 17 / 0.72);
+  --sl-color-bg-sidebar: #0a0c11;
+  --sl-color-hairline-light: #1c212c;
+  --sl-color-hairline: #1c212c;
+  --sl-color-hairline-shade: #05060a;
+
+  --fk-bg: #0a0c11;
+  --fk-surface: #10131a;
+  --fk-surface-2: #151923;
+  --fk-border: #1f2430;
+  --fk-border-strong: #2c3342;
+  --fk-text: #f5f7fb;
+  --fk-text-muted: #9aa3b5;
+  --fk-text-faint: #6b7487;
+  --fk-brand: #60a5fa;
+  --fk-brand-2: #a78bfa;
+  --fk-brand-3: #22d3ee;
+  --fk-glow: rgb(96 165 250 / 0.22);
+  --fk-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset,
+    0 20px 40px -24px rgb(0 0 0 / 0.8);
+  --fk-grid-line: rgb(255 255 255 / 0.045);
+}
+
+/* Light theme --------------------------------------------------------------- */
+:root[data-theme="light"],
+[data-theme="light"] ::backdrop {
+  --sl-color-white: #0b1220;
+  --sl-color-gray-1: #1b2333;
+  --sl-color-gray-2: #343d50;
+  --sl-color-gray-3: #5a6478;
+  --sl-color-gray-4: #8a93a6;
+  --sl-color-gray-5: #d5dae3;
+  --sl-color-gray-6: #eef1f6;
+  --sl-color-gray-7: #f6f8fb;
+  --sl-color-black: #ffffff;
+
+  --sl-color-accent-low: #e3eeff;
+  --sl-color-accent: #2563eb;
+  --sl-color-accent-high: #1e3a8a;
+
+  --sl-color-bg-nav: rgb(255 255 255 / 0.78);
+  --sl-color-bg-sidebar: #ffffff;
+  --sl-color-hairline-light: #e8ebf1;
+  --sl-color-hairline: #e8ebf1;
+  --sl-color-hairline-shade: #d5dae3;
+
+  --fk-bg: #ffffff;
+  --fk-surface: #f8f9fc;
+  --fk-surface-2: #f1f4f9;
+  --fk-border: #e6e9f0;
+  --fk-border-strong: #d3d8e2;
+  --fk-text: #0b1220;
+  --fk-text-muted: #4d576b;
+  --fk-text-faint: #7b8497;
+  --fk-brand: #2563eb;
+  --fk-brand-2: #7c3aed;
+  --fk-brand-3: #0891b2;
+  --fk-glow: rgb(37 99 235 / 0.14);
+  --fk-shadow: 0 1px 2px rgb(16 24 40 / 0.04),
+    0 16px 32px -20px rgb(16 24 40 / 0.18);
+  --fk-grid-line: rgb(11 18 32 / 0.05);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--fk-brand) 30%, transparent);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-feature-settings: "ss01", "cv11";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

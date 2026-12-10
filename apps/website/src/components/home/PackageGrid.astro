@@ -1,0 +1,503 @@
+---
+// The package cards on the home page. The newest package gets the wide card.
+type Pkg = {
+  name: string;
+  blurb: string;
+  tags: string[];
+  icon: string;
+};
+
+const packages: Pkg[] = [
+  {
+    name: "fabrik_theme",
+    blurb: "Semantic color and typography tokens instead of scattered Color(0xFF…) literals.",
+    tags: ["Flutter"],
+    // Palette
+    icon: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="16" cy="10" r="1.3" fill="currentColor"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a2.5 2.5 0 0 0 0-5"/>',
+  },
+  {
+    name: "fabrik_layout",
+    blurb: "One UI across phone, tablet and desktop, without ad-hoc width checks.",
+    tags: ["Flutter"],
+    // Layout panels
+    icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M9 11h12"/>',
+  },
+  {
+    name: "fabrik_forms",
+    blurb: "Form state and validation that live outside your widgets, so they can be tested.",
+    tags: ["Flutter"],
+    // Checklist
+    icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9.5l1.5 1.5L11 8.5M14 10h3M7 15.5h10"/>',
+  },
+  {
+    name: "fabrik_snackbar",
+    blurb: "Snackbars and toasts with no Scaffold, that stay above the keyboard.",
+    tags: ["Flutter"],
+    // Message
+    icon: '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  },
+  {
+    name: "fabrik_utils",
+    blurb: "The helpers every app hand-rolls: timeAgo, casing, debounce and throttle.",
+    tags: ["Flutter", "intl"],
+    // Wrench
+    icon: '<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 0-2-2z"/><path d="M14.5 6.5L17 4l3 3-2.5 2.5"/>',
+  },
+  {
+    name: "fabrik_result",
+    blurb: "Either, Option and Unit: failures that show up in the type signature.",
+    tags: ["Pure Dart"],
+    // Branch
+    icon: '<circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6M18 11.2c0 3-3 3.8-6 3.8H8"/>',
+  },
+];
+
+// A small month for the calendar card: December 2026, Monday first, from
+// 30 November to 3 January, with a range from the 14th to the 19th.
+const rangeStart = 14;
+const rangeEnd = 19;
+const miniDays = Array.from({ length: 35 }, (_, i) => {
+  const outside = i === 0 || i > 31;
+  const inRange = i >= rangeStart && i <= rangeEnd;
+  return {
+    n: i === 0 ? 30 : outside ? i - 31 : i,
+    classes: [
+      "fk-mini-day",
+      {
+        outside,
+        closed: i % 7 === 6 && !outside,
+        "in-range": inRange,
+        start: i === rangeStart,
+        end: i === rangeEnd,
+        today: i === 10,
+      },
+    ],
+    style: inRange ? `--r: ${i - rangeStart}` : undefined,
+  };
+});
+---
+
+<section class="fk-section not-content">
+  <div class="fk-section-head" data-reveal>
+    <span class="fk-eyebrow">Packages</span>
+    <h2>Take one. Take them all.</h2>
+    <p>
+      Each package is published on its own and depends on none of the others.
+      Install what solves today's problem and ignore the rest.
+    </p>
+  </div>
+
+  <fk-spotlight class="fk-grid">
+    <a class="fk-card fk-card-feature" href="/packages/fabrik_calendar/" data-reveal>
+      <div class="fk-card-body">
+        <div class="fk-card-top">
+          <span class="fk-card-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                <path d="M3 10h18M8 3v4M16 3v4"></path>
+              </g>
+            </svg>
+          </span>
+          <span class="fk-badge">New</span>
+        </div>
+        <h3>fabrik_calendar</h3>
+        <p>
+          A headless calendar. Weeks start where your users expect, ranges never
+          cross a closed day, and dates survive clock changes. You draw the days.
+        </p>
+        <ul class="fk-tags">
+          <li>Flutter</li>
+          <li>intl</li>
+        </ul>
+        <span class="fk-card-link">
+          Read the docs
+          <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+      </div>
+
+      <div class="fk-mini-cal" aria-hidden="true">
+        <div class="fk-mini-cal-head">
+          <span>December 2026</span>
+          <span class="fk-mini-cal-arrows">‹ ›</span>
+        </div>
+        <div class="fk-mini-cal-grid">
+          {["M", "T", "W", "T", "F", "S", "S"].map((d) => <span class="fk-mini-wd">{d}</span>)}
+          {miniDays.map((day) => <span class:list={day.classes} style={day.style}>{day.n}</span>)}
+        </div>
+      </div>
+    </a>
+
+    {
+      packages.map((pkg, i) => (
+        <a class="fk-card" href={`/packages/${pkg.name}/`} data-reveal style={`--i: ${(i % 3) + 1}`}>
+          <div class="fk-card-body">
+            <span class="fk-card-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={pkg.icon} />
+              </svg>
+            </span>
+            <h3>{pkg.name}</h3>
+            <p>{pkg.blurb}</p>
+            <ul class="fk-tags">
+              {pkg.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+          </div>
+        </a>
+      ))
+    }
+  </fk-spotlight>
+</section>
+
+<script>
+  // A soft light that follows the pointer across the cards.
+  class FkSpotlight extends HTMLElement {
+    connectedCallback() {
+      if (!window.matchMedia("(hover: hover)").matches) return;
+      this.addEventListener("pointermove", (event) => {
+        for (const card of this.querySelectorAll<HTMLElement>(".fk-card")) {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+          card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+        }
+      });
+    }
+  }
+  customElements.define("fk-spotlight", FkSpotlight);
+</script>
+
+<style>
+  .fk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .fk-card {
+    --mx: -999px;
+    --my: -999px;
+    position: relative;
+    display: flex;
+    border: 1px solid var(--fk-border);
+    border-radius: var(--fk-radius-lg);
+    background: var(--fk-surface);
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow: var(--fk-shadow);
+    transition:
+      border-color 0.25s var(--fk-ease),
+      transform 0.35s var(--fk-ease);
+  }
+
+  /* Pointer light, and a brighter border under it */
+  .fk-card::before,
+  .fk-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s var(--fk-ease);
+  }
+
+  .fk-card::before {
+    z-index: -1;
+    background: radial-gradient(
+      420px circle at var(--mx) var(--my),
+      var(--fk-glow),
+      transparent 45%
+    );
+  }
+
+  .fk-card::after {
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--mx) var(--my),
+      color-mix(in srgb, var(--fk-brand) 70%, transparent),
+      transparent 60%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+  }
+
+  .fk-grid:hover .fk-card::before,
+  .fk-grid:hover .fk-card::after {
+    opacity: 1;
+  }
+
+  .fk-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--fk-border-strong);
+  }
+
+  .fk-card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+  }
+
+  .fk-card-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .fk-card-icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.7rem;
+    border: 1px solid var(--fk-border);
+    background: var(--fk-surface-2);
+    color: var(--sl-color-accent);
+    transition: transform 0.35s var(--fk-ease-spring);
+  }
+
+  .fk-card:hover .fk-card-icon {
+    transform: rotate(-6deg) scale(1.06);
+  }
+
+  .fk-card h3 {
+    margin: 1.1rem 0 0;
+    font-family: var(--sl-font-mono);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--fk-text);
+  }
+
+  .fk-card p {
+    margin: 0.5rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--fk-text-muted);
+  }
+
+  .fk-tags {
+    display: flex;
+    gap: 0.4rem;
+    margin: auto 0 0;
+    padding: 1.1rem 0 0;
+    list-style: none;
+  }
+
+  .fk-tags li {
+    margin: 0;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--fk-border);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    color: var(--fk-text-faint);
+  }
+
+  .fk-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--sl-color-accent);
+    background: var(--sl-color-accent-low);
+  }
+
+  .fk-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 550;
+    color: var(--sl-color-accent);
+  }
+
+  .fk-card-link svg {
+    transition: transform 0.25s var(--fk-ease);
+  }
+
+  .fk-card:hover .fk-card-link svg {
+    transform: translateX(3px);
+  }
+
+  /* Feature card */
+  .fk-card-feature {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    align-items: center;
+    gap: 1rem;
+    background:
+      radial-gradient(
+        ellipse 60% 90% at 100% 0%,
+        color-mix(in srgb, var(--fk-brand) 10%, transparent),
+        transparent
+      ),
+      var(--fk-surface);
+  }
+
+  .fk-card-feature .fk-card-body {
+    padding: 2rem;
+  }
+
+  .fk-card-feature h3 {
+    font-size: 1.25rem;
+  }
+
+  .fk-card-feature p {
+    font-size: 1rem;
+    max-width: 30rem;
+  }
+
+  /* Mini calendar */
+  .fk-mini-cal {
+    margin: 1.5rem 1.5rem 1.5rem 0;
+    padding: 1rem;
+    border: 1px solid var(--fk-border);
+    border-radius: var(--fk-radius);
+    background: var(--fk-bg);
+    font-size: 0.72rem;
+    box-shadow: var(--fk-shadow);
+    transition: transform 0.5s var(--fk-ease);
+  }
+
+  .fk-card-feature:hover .fk-mini-cal {
+    transform: rotate(-1.5deg) translateY(-2px);
+  }
+
+  .fk-mini-cal-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    color: var(--fk-text);
+  }
+
+  .fk-mini-cal-arrows {
+    color: var(--fk-text-faint);
+    letter-spacing: 0.4em;
+  }
+
+  .fk-mini-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 0.2rem;
+    text-align: center;
+  }
+
+  .fk-mini-wd {
+    padding-bottom: 0.3rem;
+    color: var(--fk-text-faint);
+  }
+
+  .fk-mini-day {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 1.7rem;
+    color: var(--fk-text-muted);
+    z-index: 0;
+  }
+
+  .fk-mini-day.outside {
+    color: var(--fk-text-faint);
+    opacity: 0.5;
+  }
+
+  .fk-mini-day.closed {
+    color: var(--fk-text-faint);
+    text-decoration: line-through;
+  }
+
+  .fk-mini-day.today::after {
+    content: "";
+    position: absolute;
+    inset: 0.1rem 0.25rem;
+    border: 1px solid var(--sl-color-accent);
+    border-radius: 999px;
+    z-index: -1;
+  }
+
+  .fk-mini-day.in-range::before {
+    content: "";
+    position: absolute;
+    inset: 0.15rem 0;
+    background: var(--sl-color-accent-low);
+    z-index: -2;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--fk-ease);
+    transition-delay: calc(var(--r) * 60ms);
+  }
+
+  .fk-mini-day.start::before {
+    left: 50%;
+  }
+
+  .fk-mini-day.end::before {
+    right: 50%;
+  }
+
+  .fk-mini-day.start,
+  .fk-mini-day.end {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .fk-mini-day.start::after,
+  .fk-mini-day.end::after {
+    content: "";
+    position: absolute;
+    width: 1.55rem;
+    height: 1.55rem;
+    border-radius: 999px;
+    background: var(--sl-color-accent);
+    z-index: -1;
+    transform: scale(0);
+    transition: transform 0.35s var(--fk-ease-spring);
+  }
+
+  .fk-mini-day.end::after {
+    transition-delay: 0.35s;
+  }
+
+  /* The range draws itself when the card scrolls into view */
+  .fk-card-feature:global(.is-visible) .fk-mini-day.in-range::before {
+    transform: scaleX(1);
+  }
+
+  .fk-card-feature:global(.is-visible) .fk-mini-day:is(.start, .end)::after {
+    transform: scale(1);
+  }
+
+  :global(html:not(.fk-js)) .fk-mini-day.in-range::before,
+  :global(html:not(.fk-js)) .fk-mini-day:is(.start, .end)::after {
+    transform: none;
+  }
+
+  @media (max-width: 60rem) {
+    .fk-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .fk-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .fk-card-feature {
+      grid-template-columns: 1fr;
+    }
+
+    .fk-mini-cal {
+      margin: 0 1.5rem 1.5rem;
+    }
+  }
+</style>

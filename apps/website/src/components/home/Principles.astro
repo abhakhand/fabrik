@@ -1,0 +1,106 @@
+---
+const principles = [
+  {
+    title: "Independent by design",
+    body: "No package depends on another. Adding one never pulls in the rest, and dropping one never breaks the others.",
+    icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  },
+  {
+    title: "Built for the edge cases",
+    body: "Daylight-saving changes, locales, the on-screen keyboard, screen readers. The parts that are easy to get subtly wrong are the reason each package exists.",
+    icon: '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/>',
+  },
+  {
+    title: "Readable by your AI",
+    body: "The docs are published as llms.txt, and there's a rules snippet for Claude, Cursor and Copilot, so your assistant uses Fabrik instead of reinventing it.",
+    icon: '<path d="M12 3c.4 3.9 2.1 5.6 6 6-3.9.4-5.6 2.1-6 6-.4-3.9-2.1-5.6-6-6 3.9-.4 5.6-2.1 6-6z"/><path d="M18.5 15.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z"/>',
+  },
+];
+---
+
+<section class="fk-section not-content">
+  <div class="fk-section-head" data-reveal>
+    <span class="fk-eyebrow">Why Fabrik</span>
+    <h2>Small on purpose.</h2>
+    <p>
+      Every package handles something apps usually get wrong. If a helper is
+      easy to write correctly in a minute, it doesn't belong here.
+    </p>
+  </div>
+
+  <div class="fk-principles">
+    {
+      principles.map((p, i) => (
+        <article class="fk-principle" data-reveal style={`--i: ${i}`}>
+          <span class="fk-principle-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={p.icon} />
+            </svg>
+          </span>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .fk-principles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--fk-border);
+    border-radius: var(--fk-radius-lg);
+    overflow: hidden;
+  }
+
+  .fk-principle {
+    padding: 1.75rem;
+    background: var(--fk-bg);
+    transition: background-color 0.3s var(--fk-ease);
+  }
+
+  .fk-principle + .fk-principle {
+    border-inline-start: 1px solid var(--fk-border);
+  }
+
+  .fk-principle:hover {
+    background: var(--fk-surface);
+  }
+
+  .fk-principle-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    color: var(--sl-color-accent);
+    background: var(--sl-color-accent-low);
+  }
+
+  h3 {
+    margin: 1.1rem 0 0;
+    font-size: 1.05rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    color: var(--fk-text);
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--fk-text-muted);
+  }
+
+  @media (max-width: 50rem) {
+    .fk-principles {
+      grid-template-columns: 1fr;
+    }
+
+    .fk-principle + .fk-principle {
+      border-inline-start: 0;
+      border-top: 1px solid var(--fk-border);
+    }
+  }
+</style>

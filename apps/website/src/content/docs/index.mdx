@@ -1,38 +1,134 @@
 ---
 template: splash
 title: Fabrik
-description: Fabrik is a Flutter toolkit of independent packages for theming, responsive layout, form validation, snackbars, utilities, and typed error handling.
+description: Fabrik is a Flutter toolkit of independent packages for theming, responsive layout, form validation, snackbars, utilities, typed error handling and calendars.
 head:
   - tag: title
     content: Fabrik — a modular Flutter toolkit for theming, layout, forms and more
 editUrl: false
 lastUpdated: false
+pagefind: false
 hero:
   title: Fabrik
-  tagline: A modular Flutter toolkit for clean, scalable apps.
+  tagline: Theming, responsive layout, forms, snackbars, error handling and a headless calendar, as small independent packages that handle the edge cases for you.
   actions:
-    - text: Get Started
+    - text: Get started
       link: /introduction/
       variant: primary
-      icon: rocket
-    - text: View on GitHub
+    - text: GitHub
       link: https://github.com/abhakhand/fabrik
-      icon: github
       variant: secondary
 ---
 
-### Packages
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import Reveal from "../../components/home/Reveal.astro";
+import PackageGrid from "../../components/home/PackageGrid.astro";
+import Principles from "../../components/home/Principles.astro";
+import AiSection from "../../components/home/AiSection.astro";
+import Cta from "../../components/home/Cta.astro";
 
-The parts of a Flutter app you end up rebuilding every time, written once and tested properly. Take one, take them all — they don't depend on each other.
+<Reveal />
 
-| Package | Solves |
-| --- | --- |
-| [**fabrik_theme**](/packages/fabrik_theme/) | Semantic colors and typography instead of scattered `Color(0xFF…)` literals |
-| [**fabrik_layout**](/packages/fabrik_layout/) | One UI across phone, tablet and desktop without ad-hoc width checks |
-| [**fabrik_forms**](/packages/fabrik_forms/) | Form state and validation that lives outside your widgets, so it can be tested |
-| [**fabrik_snackbar**](/packages/fabrik_snackbar/) | Snackbars and toasts with no `Scaffold` requirement |
-| [**fabrik_utils**](/packages/fabrik_utils/) | The helpers every app hand-rolls: `timeAgo`, casing, debounce, throttle |
-| [**fabrik_result**](/packages/fabrik_result/) | Failures visible in the type signature, in pure Dart |
-| [**fabrik_calendar**](/packages/fabrik_calendar/) | Date and range pickers that follow the locale and survive clock changes, drawn your way |
+<PackageGrid />
 
-New here? Start with [Choosing a package](/choosing-a-package/).
+<Principles />
+
+<section class="fk-section fk-tour">
+<div class="fk-section-head not-content" data-reveal>
+<span class="fk-eyebrow">In code</span>
+<h2>A few lines, the hard parts handled.</h2>
+<p>Each package replaces code you would otherwise write, review and test yourself.</p>
+</div>
+
+<div data-reveal>
+<Tabs>
+<TabItem label="theme">
+
+```dart
+// Semantic tokens, resolved for light and dark.
+Text(
+  'Payment failed',
+  style: context.typography.bodyMedium.copyWith(
+    color: context.colors.error,
+  ),
+);
+```
+
+</TabItem>
+<TabItem label="layout">
+
+```dart
+// One value per screen size, falling back to the next smaller one.
+final columns = context.layout.value<int>(
+  mobile: 1,
+  tablet: 2,
+  desktop: 3,
+);
+
+if (context.layout.isMobile) return const BottomNav();
+```
+
+</TabItem>
+<TabItem label="forms">
+
+```dart
+// Form state outside the widget tree, testable without a widget.
+final form = FabrikForm({
+  'email': FabrikField<String>(
+    value: '',
+    validators: [const EmailValidator()],
+  ),
+});
+
+form.update<String>('email', 'not-an-email');
+form.isValid; // false
+```
+
+</TabItem>
+<TabItem label="snackbar">
+
+```dart
+// No Scaffold, no ScaffoldMessenger, and it stays above the keyboard.
+FabrikSnackbar.success(context, title: 'Saved');
+
+FabrikToast.show(context, message: 'Copied to clipboard');
+```
+
+</TabItem>
+<TabItem label="result">
+
+```dart
+// Failures in the type signature instead of a thrown exception.
+Future<Either<Failure, User>> getUser(String id) {
+  return Either.tryCatchAsync(
+    () => api.fetchUser(id),
+    (error, stackTrace) => Failure('$error'),
+  );
+}
+```
+
+</TabItem>
+<TabItem label="calendar">
+
+```dart
+// A range picker that skips closed days. You draw the days.
+final controller = FabrikCalendarController(
+  selectionMode: FabrikCalendarSelectionMode.range,
+  firstDate: DateTime.now(),
+  isDayEnabled: (day) => day.weekday != DateTime.sunday,
+);
+
+FabrikMonthView(
+  controller: controller,
+  dayBuilder: (context, day) => MyDay(day),
+);
+```
+
+</TabItem>
+</Tabs>
+</div>
+</section>
+
+<AiSection />
+
+<Cta />

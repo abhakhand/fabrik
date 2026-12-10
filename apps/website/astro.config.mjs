@@ -4,8 +4,6 @@ import starlight from "@astrojs/starlight";
 import sitemap from "@astrojs/sitemap";
 import starlightLlmsTxt from "starlight-llms-txt";
 
-import tailwindcss from "@tailwindcss/vite";
-
 // const locales = {
 //   root: { label: "English", lang: "en" },
 //   hi: { label: "हिन्दी", lang: "hi" },
@@ -42,6 +40,8 @@ export default defineConfig({
             "- `fabrik_result`: `Either`, `Option` and `Unit` in pure Dart, for failures that show up in the type signature.",
             "- `fabrik_calendar`: a headless calendar with single, multiple and range selection. Use it instead of hand-writing month grids or date range pickers.",
           ].join("\n"),
+          // The home page is a landing page; the docs pages carry the API.
+          exclude: ["index"],
           optionalLinks: [
             {
               label: "GitHub repository",
@@ -68,7 +68,39 @@ export default defineConfig({
       // correctly given a source path.
       logo: { src: "./src/assets/logo.svg" },
       // locales,
-      customCss: ["./src/styles/global.css"],
+      customCss: [
+        "@fontsource-variable/geist",
+        "@fontsource-variable/jetbrains-mono",
+        "./src/styles/theme.css",
+        "./src/styles/docs.css",
+        "./src/styles/home.css",
+      ],
+      components: {
+        // The home page hero: animated logo, install command and actions.
+        Hero: "./src/components/Hero.astro",
+      },
+      expressiveCode: {
+        themes: ["github-dark-default", "github-light-default"],
+        styleOverrides: {
+          borderRadius: "0.75rem",
+          borderColor: "var(--fk-border)",
+          codeFontFamily: "var(--sl-font-mono)",
+          codeFontSize: "0.875rem",
+          codeLineHeight: "1.7",
+          uiFontFamily: "var(--sl-font)",
+          frames: {
+            frameBoxShadowCssValue: "none",
+            editorBackground: "var(--fk-surface)",
+            terminalBackground: "var(--fk-surface)",
+            editorTabBarBackground: "var(--fk-surface-2)",
+            editorActiveTabBackground: "var(--fk-surface)",
+            editorActiveTabIndicatorTopColor: "var(--sl-color-accent)",
+            terminalTitlebarBackground: "var(--fk-surface-2)",
+            terminalTitlebarBorderBottomColor: "var(--fk-border)",
+            editorTabBarBorderBottomColor: "var(--fk-border)",
+          },
+        },
+      },
       head: [
         // Social preview card, used when a link is shared to Twitter, Slack,
         // Discord, and similar. Starlight sets og:title and og:description but
@@ -151,8 +183,4 @@ export default defineConfig({
     }),
     sitemap(),
   ],
-
-  vite: {
-    plugins: [tailwindcss()],
-  },
 });

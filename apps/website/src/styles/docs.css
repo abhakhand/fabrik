@@ -1,0 +1,225 @@
+/*
+ * Polish for Starlight's docs pages. Starlight's own styles sit in cascade
+ * layers, so these unlayered rules win without needing !important.
+ */
+
+/* Header: frosted, with a hairline ------------------------------------------ */
+.page > .header {
+  background-color: var(--sl-color-bg-nav);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--fk-border);
+}
+
+.site-title {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  gap: 0.6rem;
+}
+
+.site-title img {
+  height: 1.6rem;
+  width: auto;
+}
+
+site-search button[data-open-modal] {
+  border-radius: 999px;
+  border-color: var(--fk-border);
+  background: var(--fk-surface);
+  transition:
+    border-color 0.2s var(--fk-ease),
+    background-color 0.2s var(--fk-ease);
+}
+
+site-search button[data-open-modal]:hover {
+  border-color: var(--fk-border-strong);
+}
+
+/* Sidebar ------------------------------------------------------------------- */
+.sidebar-pane {
+  border-inline-end: 1px solid var(--fk-border);
+}
+
+.sidebar-content .large {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fk-text-faint);
+}
+
+.sidebar-content ul ul li {
+  border-inline-start-color: var(--fk-border);
+}
+
+.sidebar-content a {
+  font-size: 0.9rem;
+  color: var(--fk-text-muted);
+  border-radius: var(--fk-radius-sm);
+  transition:
+    color 0.15s var(--fk-ease),
+    background-color 0.15s var(--fk-ease);
+}
+
+.sidebar-content a:hover {
+  color: var(--fk-text);
+  background-color: var(--fk-surface-2);
+}
+
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover,
+.sidebar-content a[aria-current="page"]:focus {
+  font-weight: 550;
+  color: var(--sl-color-accent);
+  background-color: var(--sl-color-accent-low);
+  box-shadow: inset 2px 0 0 var(--sl-color-accent);
+}
+
+/* On this page -------------------------------------------------------------- */
+starlight-toc a {
+  transition: color 0.15s var(--fk-ease);
+}
+
+starlight-toc a[aria-current="true"] {
+  font-weight: 550;
+}
+
+/* Page title and content ------------------------------------------------------ */
+.content-panel h1#_top {
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.sl-markdown-content {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--sl-color-gray-2);
+}
+
+.sl-markdown-content :is(h2, h3, h4):not(:where(.not-content *)) {
+  color: var(--sl-color-white);
+  letter-spacing: -0.025em;
+  font-weight: 650;
+}
+
+.sl-markdown-content h2:not(:where(.not-content *)) {
+  font-size: 1.6rem;
+}
+
+/* A rule above each section. Starlight wraps headings with an anchor link in
+   .sl-heading-wrapper, which is the full width of the column. */
+.sl-markdown-content .sl-heading-wrapper.level-h2:not(:where(.not-content *)) {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--fk-border);
+}
+
+.sl-markdown-content h3:not(:where(.not-content *)) {
+  font-size: 1.2rem;
+  margin-top: 2.25rem;
+}
+
+.sl-markdown-content a:not(:where(.not-content *)) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(
+    in srgb,
+    var(--sl-color-accent) 45%,
+    transparent
+  );
+  transition: text-decoration-color 0.15s var(--fk-ease);
+}
+
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+  text-decoration-color: currentColor;
+}
+
+/* Inline code */
+.sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+  font-size: 0.85em;
+  padding: 0.15em 0.4em;
+  border-radius: 0.375rem;
+  background: var(--fk-surface-2);
+  border: 1px solid var(--fk-border);
+  color: var(--sl-color-white);
+}
+
+/* Tables: rounded, with a tinted header */
+.sl-markdown-content table:not(:where(.not-content *)) {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--fk-border);
+  border-radius: var(--fk-radius);
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+}
+
+.sl-markdown-content :is(th, td) {
+  border: 0;
+  border-bottom: 1px solid var(--fk-border);
+  padding: 0.65rem 0.9rem;
+}
+
+.sl-markdown-content tr:last-child td {
+  border-bottom: 0;
+}
+
+.sl-markdown-content th {
+  background: var(--fk-surface);
+  color: var(--sl-color-white);
+  font-weight: 600;
+  text-align: start;
+}
+
+.sl-markdown-content tbody tr {
+  transition: background-color 0.15s var(--fk-ease);
+}
+
+.sl-markdown-content tbody tr:hover {
+  background: var(--fk-surface);
+}
+
+/* Asides */
+.starlight-aside {
+  border: 1px solid
+    color-mix(in srgb, var(--sl-color-asides-border) 40%, transparent);
+  border-inline-start: 3px solid var(--sl-color-asides-border);
+  border-radius: var(--fk-radius);
+}
+
+/* Prev / next links */
+.pagination-links a {
+  border: 1px solid var(--fk-border);
+  border-radius: var(--fk-radius);
+  box-shadow: none;
+  transition:
+    border-color 0.2s var(--fk-ease),
+    transform 0.2s var(--fk-ease),
+    background-color 0.2s var(--fk-ease);
+}
+
+.pagination-links a:hover {
+  border-color: var(--sl-color-accent);
+  background: var(--fk-surface);
+  transform: translateY(-2px);
+}
+
+/* Gentle entrance for the content of each page */
+@keyframes fk-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.main-frame .content-panel {
+  animation: fk-page-in 0.5s var(--fk-ease) both;
+}
+
+.main-frame .content-panel + .content-panel {
+  animation-delay: 0.05s;
+}

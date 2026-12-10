@@ -1,0 +1,188 @@
+/* Shared pieces of the home page: buttons, section headings, scroll reveal. */
+
+/* Keep full-bleed backgrounds from causing a horizontal scrollbar. */
+.main-frame:has(.fk-hero) {
+  overflow-x: clip;
+}
+
+/* Buttons --------------------------------------------------------------------- */
+.fk-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.2s var(--fk-ease),
+    box-shadow 0.2s var(--fk-ease),
+    background-color 0.2s var(--fk-ease),
+    border-color 0.2s var(--fk-ease);
+}
+
+.fk-button:active {
+  transform: scale(0.97);
+}
+
+.fk-button svg {
+  transition: transform 0.25s var(--fk-ease);
+}
+
+.fk-button:hover svg {
+  transform: translateX(2px);
+}
+
+.fk-button-primary {
+  color: #fff;
+  background: linear-gradient(180deg, #4f8ff7, #2563eb);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.25) inset,
+    0 8px 24px -8px rgb(37 99 235 / 0.65);
+}
+
+.fk-button-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.28) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.7s var(--fk-ease);
+}
+
+.fk-button-primary:hover {
+  color: #fff;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.25) inset,
+    0 12px 32px -8px rgb(37 99 235 / 0.8);
+}
+
+.fk-button-primary:hover::after {
+  transform: translateX(100%);
+}
+
+.fk-button-ghost {
+  color: var(--fk-text);
+  border: 1px solid var(--fk-border-strong);
+  background: color-mix(in srgb, var(--fk-surface) 70%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.fk-button-ghost:hover {
+  color: var(--fk-text);
+  border-color: var(--fk-text-faint);
+  background: var(--fk-surface-2);
+}
+
+/* Sections -------------------------------------------------------------------- */
+.fk-section {
+  margin-top: clamp(4rem, 9vw, 7rem);
+}
+
+.fk-section-head {
+  max-width: 40rem;
+  margin-bottom: 2.25rem;
+}
+
+.fk-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-family: var(--sl-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sl-color-accent);
+}
+
+.fk-section-head h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  color: var(--fk-text);
+  text-wrap: balance;
+}
+
+.fk-section-head p {
+  margin: 0.9rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--fk-text-muted);
+  text-wrap: pretty;
+}
+
+/* Scroll reveal: only hides things once the script has run. An animation
+   rather than a transition, so it does not delay later hover effects. ------- */
+html.fk-js [data-reveal]:not(.is-visible) {
+  opacity: 0;
+}
+
+html.fk-js [data-reveal].is-visible {
+  animation: fk-reveal 0.7s var(--fk-ease) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes fk-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.fk-js [data-reveal]:not(.is-visible) {
+    opacity: 1;
+  }
+}
+
+/* The code tour reuses Starlight's tabs; tidy them up. ------------------------- */
+.fk-tour starlight-tabs {
+  display: block;
+}
+
+.fk-tour starlight-tabs .tablist-wrapper {
+  border-bottom: 1px solid var(--fk-border);
+}
+
+.fk-tour starlight-tabs [role="tablist"] {
+  border-bottom: 0;
+  gap: 0.25rem;
+}
+
+.fk-tour starlight-tabs [role="tab"] {
+  border-bottom: 2px solid transparent;
+  padding: 0.6rem 0.9rem;
+  font-family: var(--sl-font-mono);
+  font-size: 0.82rem;
+  color: var(--fk-text-faint);
+  transition:
+    color 0.2s var(--fk-ease),
+    border-color 0.2s var(--fk-ease);
+}
+
+.fk-tour starlight-tabs [role="tab"]:hover {
+  color: var(--fk-text);
+}
+
+.fk-tour starlight-tabs [role="tab"][aria-selected="true"] {
+  color: var(--fk-text);
+  border-color: var(--sl-color-accent);
+}
+
+.fk-tour [role="tabpanel"]:not([hidden]) {
+  animation: fk-page-in 0.4s var(--fk-ease) both;
+}
