@@ -23,5 +23,18 @@
       "Bash(rm -rf dist)",
       "Bash(python3 -c ' *)"
     ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/dart-format.sh"
+          }
+        ]
+      }
+    ]
   }
 }
